@@ -1,1 +1,4286 @@
-{}
+{
+ "claude": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "quillbot": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "wordtune": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "jasper": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "grammarly": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "midjourney": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "copy-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "notion-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "leonardo-ai": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "writesonic": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "microsoft-copilot": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "krea": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "ideogram": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "canva-magic-studio": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "stable-diffusion-stability-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "adobe-firefly": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "chatgpt": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "uizard": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "pika": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "synthesia": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "heygen": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "opus-clip": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "invideo": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "capcut": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "murf": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "elevenlabs": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "runway": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "descript": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "speechify": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "krisp": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "fireflies": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "playground": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "suno": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "cursor": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "replit": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "udio": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "otter-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "github-copilot": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "lovable": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "perplexity": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "v0": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "luma-dream-machine": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "windsurf": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "consensus": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "gamma": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "scite": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "bolt": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "beautiful-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "motion": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "elicit": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "mem": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "tidio": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "taskade": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "make": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "kling": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "zapier": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "relevance-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "notebooklm": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "n8n": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "julius-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "hugging-face": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "lindy": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "openai-api": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "gemini": {
+  "status": "failing",
+  "code": "UND_ERR_HEADERS_OVERFLOW",
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": null,
+  "hardFails": 0
+ },
+ "together-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "mistral": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "harvey": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "rask-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "replicate": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "luminance": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "pactum": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "fathom": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "abridge": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "squarespace": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "anthropic-api": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "deepl": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "wix": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "openevidence": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "framer": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "salesforce-agentforce": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "khanmigo": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "10web": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "spellbook": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "novelai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "rytr": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "duolingo-max": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "ada-health": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "simplified": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "intercom-fin": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "hyperwrite": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "textcortex": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "durable": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "prowritingaid": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "scalenut": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "hemingway-editor": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "lex": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "anyword": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "sudowrite": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "writer": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "pi": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "copysmith": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "languagetool": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "deepseek": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "black-forest-labs-flux": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "recraft": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "nightcafe": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "grok": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "craiyon": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "freepik-ai": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "dream-by-wombo": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "photoroom": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "poe": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "getimg-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "tabnine": {
+  "status": "failing",
+  "code": "UND_ERR_HEADERS_OVERFLOW",
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": null,
+  "hardFails": 0
+ },
+ "fotor": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "clipdrop": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "remove-bg": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "microsoft-designer": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "peppertype": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "cleanup-pictures": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "civitai": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "let-s-enhance": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "looka": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "artbreeder": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "brandmark": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "upscayl": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "topaz-photo-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "tailor-brands": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "magnific": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "seaart": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "visme": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "piktochart": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "placeit": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "bing-image-creator": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "pixelcut": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "flair-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "google-whisk": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "illustroke": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "coolors": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "khroma": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "designs-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "vectorizer-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "fontjoy": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "smartmockups": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "adobe-express": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "kittl": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "namecheap-logo-maker": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "brandcrowd": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "design-com": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "bannerbear": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "sora": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "zoviz": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "vistacreate": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "mockuuups-studio": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "stockimg-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "creatopy": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "google-flow": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "moonvalley": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "lumen5": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "veed": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "pictory": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "hedra": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "fliki": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "kapwing": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "google-veo": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "submagic": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "d-id": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "colossyan": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "vizard": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "hailuo-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "topaz-video-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "pixlr": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "lovo": {
+  "status": "failing",
+  "code": 402,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": null,
+  "hardFails": 0
+ },
+ "vidu": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "resemble-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "clipchamp": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "deepgram": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "respeecher": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "trint": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "assemblyai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "wellsaid-labs": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "rev": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "adobe-podcast": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "cleanvoice": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "sonix": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "cartesia": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "booth-ai": {
+  "status": "failing",
+  "code": "UND_ERR_SOCKET",
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": null,
+  "hardFails": 0
+ },
+ "moises": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "notta": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "lalal-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "auphonic": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "soundraw": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "beatoven-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "wisecut": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "amazon-q-developer": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "aider": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "cline": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "jetbrains-ai-assistant": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "aiva": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "stable-audio": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "continue": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "mubert": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "claude-code": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "devin": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "openai-codex": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "phind": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "sourcegraph-cody": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "blackbox-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "zed": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "coderabbit": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "lexica": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "qodo": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "higgsfield": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "pieces": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "warp": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "supermaven": {
+  "status": "failing",
+  "code": 402,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": null,
+  "hardFails": 0
+ },
+ "sourcery": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "firebase-studio": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "gemini-code-assist": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "semantic-scholar": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "scispace": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "greptile": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "scholarcy": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "base44": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "research-rabbit": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "play-ht": {
+  "status": "failing",
+  "code": "ENOTFOUND",
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": null,
+  "hardFails": 1
+ },
+ "litmaps": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "connected-papers": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "undermind": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "paperpal": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "jenni-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "humata": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "askyourpdf": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "chatpdf": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "iris-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "you-com": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "exa": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "kagi": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "andi": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "wolfram-alpha": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "glean": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "genspark": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "alphasense": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "hebbia": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "reclaim-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "shortwave": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "superhuman": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "spark-mail": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "tavily": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "clickup-brain": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "sunsama": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "asana": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "superlist": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "inciteful": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "napkin-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "reflect": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "clockwise": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "grain": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "prezi": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "pitch": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "decktopus": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "monday-com": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "tl-dv": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "coda": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "zoom-ai-companion": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "granola": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "apollo-io": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "felo": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "airtable": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "clay": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "gong": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "slidesai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "zendesk": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "freshworks-freddy-ai": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "plus-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "slack-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "chatbase": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "outreach": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "voiceflow": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "vapi": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "ada": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "retell-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "lavender": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "botpress": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "landbot": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "regie-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "synthflow": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "pipedrive": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "crisp": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "attio": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "bland-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "hirevue": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "paradox": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "gorgias": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "eightfold": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "quickbooks": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "hex": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "ramp": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "akkio": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "power-bi": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "looker": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "thoughtspot": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "polymer": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "tableau": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "datarobot": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "databricks": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "hubspot": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "h2o-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "numerous-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "knime": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "obviously-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "alteryx": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "snowflake": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "deepnote": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "dataiku": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "mode": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "metabase": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "domo": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "rows": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "sigma": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "vanna": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "blazesql": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "defog": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "langchain": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "formula-bot": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "llamaindex": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "qlik": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "dify": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "flowise": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "gumloop": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "langflow": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "zoho-analytics": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "workato": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "activepieces": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "uipath": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "pipedream": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "tray-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "browse-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "bardeen": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "crewai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "sintra": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "microsoft-copilot-studio": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "beam-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "integrately": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "manus": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "vertex-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "azure-ai-foundry": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "ifttt": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "wordware": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "groq": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "openrouter": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "parabola": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "cohere": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "relay-app": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "fireworks-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "amazon-bedrock": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "google-ai-studio": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "stack-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "deepseek-platform": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "ollama": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "modal": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "lm-studio": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "runpod": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "baseten": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "xai-api": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "ai21-labs": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "pinecone": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "cerebras": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "nvidia-nim": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "weaviate": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "voyage-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "anyscale": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "google-translate": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "smartling": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "crowdin": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "unbabel": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "ai2sql": {
+  "status": "failing",
+  "code": "ECONNRESET",
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": null,
+  "hardFails": 0
+ },
+ "lilt": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "lokalise": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "weights-biases": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "transifex": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "smartcat": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "phrase": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "meta-llama": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "reverso": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "microsoft-translator": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "weglot": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "itranslate": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "timekettle": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "lingvanex": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "wordly": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "interprefy": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "papago": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "pocketalk": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "rws-language-weaver": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "immersive-translate": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "papercup": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "lexis-ai": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "maestra": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "cocounsel": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "gengo": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "ironclad": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "palabra": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "clio-duo": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "everlaw": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "legora": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "paxton": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "eudia": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "westlaw": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "kudo": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "definely": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "darrow": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "evenup": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "disco": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "kira": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "juro": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "legalfly": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "rocket-lawyer": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "sirion": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "vlex-vincent": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "supio": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "icertis": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "descrybe": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "contractpodai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "ambience-healthcare": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "deepscribe": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "nabla": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "suki": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "freed": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "buoy-health": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "dubverse": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "glass-health": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "doximity": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "camb-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "microsoft-dragon-copilot": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "heidi-health": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "viz-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "augmedix": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "blue-j": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "spotdraft": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "pathai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "tempus": {
+  "status": "blocked",
+  "code": 429,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "robin-ai": {
+  "status": "failing",
+  "code": "ENOTFOUND",
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": null,
+  "hardFails": 1
+ },
+ "sword-health": {
+  "status": "blocked",
+  "code": 429,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "qure-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "notable": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "wysa": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "aidoc": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "infermedica": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "isabel-healthcare": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "hippocratic-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "hostinger-website-builder": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "uptodate": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "shopify": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "webflow": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "paige": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "strikingly": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "lunit": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "legalon": {
+  "status": "failing",
+  "code": "ENOTFOUND",
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": null,
+  "hardFails": 1
+ },
+ "unbounce": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "jimdo": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "godaddy-airo": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "mixo": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "adalo": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "bubble": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "carrd": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "eko": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "glide": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "wordpress-com": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "dorik": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "elementor": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "leadpages": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "softr": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "appy-pie": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "site123": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "zoho-sites": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "hocoos": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "quizlet": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "landingi": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "brainly": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "course-hero": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "chegg": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "divi": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "photomath": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "webnode": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "turnitin": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "speak": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "gradescope": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "relume": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "praktika": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "brisk-teaching": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "magicschool": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "eduaide-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "schoolai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "coursera": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "gizmo": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "elsa-speak": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "education-copilot": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "carnegie-learning": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "kahoot": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "mathway": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "century-tech": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "diffit": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "curipod": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "knowt": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "haiper": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "genmo": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "studyfetch": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "pollo-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "synthesis-tutor": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "aila-oak-national-academy": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "viggle": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "dreamina": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "pixverse": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "myheritage-deep-nostalgia": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "morph-studio": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "wan": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "neural-frames": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "kaiber": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "deepmotion": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "animaker": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "magic-hour": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "creatify": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "domo-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "arcads": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "topview": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "nolej": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "move-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "vidnoz": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "akool": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "argil": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "mootion": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "adcreative-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "immersity-ai": {
+  "status": "failing",
+  "code": "ERR_SSL_SSLV3_ALERT_HANDSHAKE_FAILURE",
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": null,
+  "hardFails": 0
+ },
+ "predis-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "pippit": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "tagshop": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "makeugc": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "virbo": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "wonder-studio": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "plask": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "elai-io": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "deepbrain-ai-studios": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "tavus": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "artflow": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "jogg-ai": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "zebracat": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "sprout-social": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "metricool": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "buffer": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "hootsuite": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "later": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "captions": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "taplio": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "flick": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "typefully": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "hypefury": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "socialbee": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "agorapulse": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "hypernatural": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "loomly": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "sendible": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "contentstudio": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "planable": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "feedhive": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "vista-social": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "lately": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "repurpose-io": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "brandwatch": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "tweet-hunter": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "pallyy": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "talkwalker": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "manychat": {
+  "status": "blocked",
+  "code": 403,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "blaze": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "figma": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "zoho-social": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "chatfuel": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "socialpilot": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "google-stitch": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "movio": {
+  "status": "failing",
+  "code": "ENOTFOUND",
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": null,
+  "hardFails": 1
+ },
+ "banani": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "kreado": {
+  "status": "failing",
+  "code": "UNABLE_TO_GET_ISSUER_CERT_LOCALLY",
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": null,
+  "hardFails": 1
+ },
+ "visily": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "anima": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "icon": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "subframe": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "builder-io": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "ux-pilot": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "sketch": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "ocoya": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "whimsical": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "usertesting": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "maze": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "miro": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "locofy": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "balsamiq": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "neurons": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "penpot": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "marvin": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "dovetail": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "motiff": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "hotjar": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "contentsquare": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "looppanel": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "fullstory": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "publer": {
+  "status": "failing",
+  "code": "fetch failed",
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": null,
+  "hardFails": 0
+ },
+ "mobbin": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "attention-insight": {
+  "status": "ok",
+  "code": 200,
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": "2026-12-04T06:52:39.421Z",
+  "hardFails": 0
+ },
+ "magic-patterns": {
+  "status": "failing",
+  "code": "UND_ERR_HEADERS_OVERFLOW",
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": null,
+  "hardFails": 0
+ },
+ "spur": {
+  "status": "failing",
+  "code": "UND_ERR_HEADERS_OVERFLOW",
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": null,
+  "hardFails": 0
+ },
+ "k-health": {
+  "status": "failing",
+  "code": "UND_ERR_CONNECT_TIMEOUT",
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": null,
+  "hardFails": 0
+ },
+ "hour-one": {
+  "status": "failing",
+  "code": "UND_ERR_CONNECT_TIMEOUT",
+  "checked": "2026-12-04T06:52:39.421Z",
+  "lastOk": null,
+  "hardFails": 0
+ }
+}
