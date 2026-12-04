@@ -151,9 +151,14 @@
   .ctile{padding:14px 10px;font-size:13px}
   @media(max-width:1000px){.top{grid-template-columns:auto minmax(0,1fr)}.nl{min-width:0;overflow-x:auto;gap:14px;white-space:nowrap}.midbar{order:5;grid-column:1/-1;max-width:none}}
   @media(max-width:800px){.side{display:none;position:static;max-height:none}.side.open{display:block}.fbtn{display:inline-block}}
+  #authm{position:fixed;inset:0;background:#0009;z-index:60;display:none;align-items:center;justify-content:center;padding:16px}#authm.on{display:flex}
+  #authm .box{background:#fff;border-radius:14px;padding:22px;width:380px;max-width:100%;position:relative}
+  #authm .x{position:absolute;right:14px;top:10px;cursor:pointer;font-size:20px;color:var(--mute)}
+  .atabs{display:flex;gap:6px;margin-bottom:12px}.atabs button{flex:1;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px;cursor:pointer;font-weight:600}.atabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
   footer{background:var(--nav);color:#c9d2e3;text-align:center;font-size:12px;padding:26px 18px;line-height:1.6}
   footer a{color:#c9d2e3}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div class="top">
@@ -165,11 +170,20 @@
   </div><button class="combo" onclick="nav('/builder')">🧩 Find my combo</button></div>
   <div class="nl">
   <span class="tl" onclick="nav('/categories')">☰ All categories</span>
+  <span class="tl" id="acct" onclick="acctClick()">👤 Sign in</span>
   <span class="tl" onclick="nav('/saved')">♥ Saved<span class="count" id="nSaved">0</span></span>
   <span class="tl" onclick="nav('/stack')">🛒 My list<span class="count" id="nStack">0</span></span></div>
 </div>
 <div class="sub" id="subnav"></div>
 <div id="app"><div class="panel">Loading catalogue…</div></div>
+<div id="authm" onclick="if(event.target===this)closeAuth()"><div class="box"><span class="x" onclick="closeAuth()">✕</span>
+  <h3 style="margin:0 0 4px" id="authT">Sign in</h3><div class="mute" style="margin-bottom:12px" id="authSub">Sign in to write reviews, sell, and keep your saved tools on every device.</div>
+  <div class="atabs"><button id="tabIn" class="on" onclick="authTab('in')">Sign in</button><button id="tabUp" onclick="authTab('up')">Create account</button></div>
+  <label class="l">Email</label><input type="text" id="a_mail" autocomplete="email">
+  <label class="l">Password</label><input type="password" id="a_pw" autocomplete="current-password" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;margin:4px 0 12px" onkeydown="if(event.key==='Enter')authGo()">
+  <button class="btn block" id="authBtn" onclick="authGo()">Sign in</button>
+  <div class="mute" style="margin-top:8px"><a onclick="authReset()">Forgot password?</a></div>
+  <div id="authMsg" class="mute" style="margin-top:8px"></div></div></div>
 <button id="chatFab" onclick="toggleChat()">💬 Help me choose</button>
 <div id="chat"><div class="ch">Tool finder <span onclick="toggleChat()" style="cursor:pointer;float:right">✕</span></div><div id="chatLog"></div>
  <div class="cin"><input id="chatIn" placeholder="Describe what you need…" onkeydown="if(event.key==='Enter')chatSend()"><button class="btn" onclick="chatSend()">Send</button></div></div>
@@ -177,7 +191,7 @@
 <footer>
   Some links on this site may be affiliate links; we may earn a commission at no extra cost to you. Affiliate relationships never change how tools are ranked.<br>
   Descriptions and prices are summaries and can change; always confirm on the vendor's website. Product names and logos belong to their owners. AI Market is an independent research prototype.<br>
-  <a onclick="nav('/suggest')">Suggest a tool</a> · <a onclick="nav('/sell')">Sell on AI Market</a> · Site version 7 · <a onclick="nav('/stats')">Click stats</a> · <a onclick="nav('/affiliates')">Owner tools</a>
+  <a onclick="nav('/suggest')">Suggest a tool</a> · <a onclick="nav('/sell')">Sell on AI Market</a> · Site version 8 · <a onclick="nav('/stats')">Click stats</a> · <a onclick="nav('/affiliates')">Owner tools</a>
 </footer>
 
 <script>
@@ -189,6 +203,9 @@ const PARTNERS=[];
 // Editor's picks on the home page
 const PICKS=["ChatGPT","Claude","Perplexity","Midjourney","ElevenLabs","GitHub Copilot","Gamma","NotebookLM","Cursor","Runway","Google Flow","Canva Magic Studio"];
 // "Suggest a tool" delivery: a Formspree URL, or an email address
+const SUPABASE_URL="https://vuqxhlgfwshyymmpsckz.supabase.co";
+// This is the PUBLIC (publishable) key. It is safe to show; the database rules protect your data. Never put a secret or service_role key here.
+const SUPABASE_KEY="sb_publishable_dpyWZEj4gnePpZcYZJVMEg_SnuZ9C9o";
 const SUGGEST_ENDPOINT="";
 const SUGGEST_EMAIL="";
 const REVIEWED="December 2026";
@@ -202,7 +219,7 @@ let TOOLS=[], STATUS={}, AFF={}, P=[];
 const L=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 const S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let reviews=L("reviews",{}), subs=L("subs",[]), stack=L("stack",[]), saved=L("saved",[]), recent=L("recent",[]), cmp=[];
+let reviews={}, subs=[], sb=null, USER=null, stack=L("stack",[]), saved=L("saved",[]), recent=L("recent",[]), cmp=[];
 const blankF=()=>({cat:"All",sub:"",q:"",free:false,models:[],levels:[],rating:0,api:false,sort:"featured",budget:"",live:false,limit:24});
 let COPEN={}, VIEW="grid", SEC={cat:true,catlist:false,price:true,level:true,more:false}, FOPEN=false;
 let F=blankF();
@@ -364,9 +381,9 @@ function card(p){
 const hrow=(title,list,more)=>list.length?`<div class="sec"><h2>${title}${more?`<small><a onclick="${more}">See all</a></small>`:''}</h2><div class="hscroll">${list.map(card).join("")}</div></div>`:"";
 
 // ---------- actions ----------
-function toggleSave(id){saved=saved.includes(id)?saved.filter(x=>x!==id):saved.concat(id);S("saved",saved);counts();route()}
-function addStack(id){if(!stack.includes(id)){stack.push(id);S("stack",stack)}counts();toast("Added to My list")}
-function rmStack(id){stack=stack.filter(x=>x!==id);S("stack",stack);counts();route()}
+function toggleSave(id){const had=saved.includes(id);saved=had?saved.filter(x=>x!==id):saved.concat(id);S("saved",saved);syncItem("saved",id,!had);counts();route()}
+function addStack(id){if(!stack.includes(id)){stack.push(id);S("stack",stack);syncItem("list",id,true)}counts();toast("Added to My list")}
+function rmStack(id){stack=stack.filter(x=>x!==id);S("stack",stack);syncItem("list",id,false);counts();route()}
 function toggleCmp(id,on){if(on){if(cmp.length>=4){alert("You can compare up to 4 products.");route();return}if(!cmp.includes(id))cmp.push(id)}else cmp=cmp.filter(x=>x!==id);cbar()}
 function clearCmp(){cmp=[];cbar();route()}
 function cbar(){const b=document.getElementById("cbar");b.classList.toggle("on",cmp.length>0);document.getElementById("cbTxt").textContent=cmp.length+" selected to compare"}
@@ -558,108 +575,40 @@ function vProduct(id){
         ${dist.map(d=>`<div class="hist"><span>${d.s} star</span><div class="hb"><i style="width:${n?d.c/n*100:0}%"></i></div><span>${d.c}</span></div>`).join("")}
         <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
         <div style="margin-bottom:6px"><b>Write a review</b></div>
-        <label class="l">Your name</label><input type="text" id="r_who">
+        ${USER?`<label class="l">Name shown with your review</label><input type="text" id="r_who" value="${esc((USER.user_metadata&&USER.user_metadata.name)||USER.email.split("@")[0])}" maxlength="60">
         <label class="l">Rating</label><select class="f" id="r_st"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
-        <label class="l">Your review</label><textarea id="r_tx" rows="3"></textarea>
+        <label class="l">Your review</label><textarea id="r_tx" rows="3" maxlength="2000"></textarea>
         <button class="btn" onclick="addReview('${p.id}')">Post review</button>
-        <p class="mute">Only genuine experience, please. Prototype: reviews are saved in this browser only.</p>
+        <p class="mute">Only share your own genuine experience. One review per tool; posting again replaces yours.</p>`:
+        `<p class="mute">Reviews come from real signed-in people. Only share your own genuine experience.</p><button class="btn" onclick="openAuth()">Sign in to write a review</button>`}
       </div>
-      <div>${r.map(x=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>${esc(x.who)}</b> <span class="stars">${stars(x.stars)}</span><p style="margin:4px 0">${esc(x.text)}</p></div>`).join("")||'<p class="mute">No reviews on AI Market yet.</p>'}
+      <div>${r.map(x=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>${esc(x.who)}</b> <span class="stars">${stars(x.stars)}</span> <span class="mute">${esc((x.at||"").slice(0,10))}</span><p style="margin:4px 0">${esc(x.text)}</p>${USER&&x.uid===USER.id?`<a class="mute" onclick="delReview('${x.id}')">Delete my review</a>`:""}</div>`).join("")||'<p class="mute">No reviews on AI Market yet. Be the first to review it.</p>'}
         <p style="margin-top:14px"><b>Read independent reviews elsewhere:</b> ${ext(p)}</p></div>
     </div></div>
   ${hrow("Customers also viewed",also)}
   ${hrow("Recently viewed",recent.filter(x=>x!==p.id).map(byId).filter(Boolean).slice(0,10))}`;
 }
-function addReview(id){
-  const who=document.getElementById("r_who").value.trim()||"Anonymous", text=document.getElementById("r_tx").value.trim();
-  if(!text){alert("Please write a short review.");return}
-  (reviews[id]=reviews[id]||[]).push({who,text,stars:+document.getElementById("r_st").value});S("reviews",reviews);route();
-}
-function vStack(){
-  const items=stack.map(byId).filter(Boolean);
-  const total=items.reduce((s,p)=>s+(p.from||0),0), unknown=items.filter(p=>!p.from).length;
-  return `<div class="panel"><h2 style="margin-top:0">My list</h2>
-   <div class="note">Your list is a shopping list of tools you like. Each product is subscribed to on its vendor's website with the Get started button. (Paying inside this site needs vendor agreements and a payment processor, planned for a later phase.)</div>
-   ${items.map(p=>`<div class="stackrow">${tile(p,'m')}<div><h3 style="margin:0;cursor:pointer" onclick="nav('/p/${p.id}')">${esc(p.name)}</h3><div class="mute">${esc(catLabel(p))}</div><div class="price">${esc(priceLabel(p))}</div></div><div class="row">${subBtn(p)}<button class="btn alt" onclick="rmStack('${p.id}')">Remove</button></div></div>`).join("")||'<p class="mute">Your list is empty. Add products with the "Add to list" button, or <a onclick="nav(\'/builder\')">tell us about your business</a> and we\'ll suggest a set.</p>'}
-   ${items.length?`<p style="font-size:17px;margin-top:16px"><b>Estimated paid plans:</b> ~$${total}/mo${unknown?` <span class="mute">(+ ${unknown} product${unknown>1?"s":""} with no listed price)</span>`:""}</p><p class="mute">Estimate uses only the "from" prices shown and may differ from vendor pricing.</p>`:""}</div>`;
-}
-function vSaved(){const l=saved.map(byId).filter(Boolean);return `<div class="panel"><h2 style="margin-top:0">Saved for later</h2>${l.length?`<div class="grid">${l.map(card).join("")}</div>`:'<p class="mute">Nothing saved yet. Tap the ♡ on any product.</p>'}</div>`}
-function vCompare(){
-  const items=cmp.map(byId).filter(Boolean);
-  if(items.length<2)return '<div class="panel"><h2 style="margin-top:0">Compare products</h2>Tick "Compare" on at least 2 products, then come back here.</div>';
-  const rows=[["",p=>tile(p,'m')],["Category",p=>esc(catLabel(p))],["What it is",p=>esc(p.what||p.desc)],["Best for",p=>esc(p.best||"—")],["Skill level",p=>esc(p.level)],["Pricing model",p=>esc(p.model)],["Pricing",p=>esc(priceLabel(p))],["Free plan",p=>p.free?"Yes":"No"],["API",p=>p.api?"Yes":"Not listed"],["Strengths",p=>esc(p.pros||"—")],["Limitations",p=>esc(p.cons||"—")],["Rating on AI Market",p=>avg(p.id)?avg(p.id).toFixed(1)+" / 5 ("+rv(p.id).length+")":"No reviews yet"],["Link status",p=>fresh(p)],["",p=>subBtn(p)]];
-  return `<h2>Compare products</h2><p class="mute">Every product is shown against the same criteria. Scores from independent hands-on testing are not available yet.</p><table>${"<tr><th></th>"+items.map(p=>`<th>${esc(p.name)}</th>`).join("")+"</tr>"}${rows.map(r=>`<tr><th>${r[0]}</th>`+items.map(p=>`<td>${r[1](p)}</td>`).join("")+"</tr>").join("")}</table>`;
-}
-// ---------- "tell us about your business" ----------
-const BIZ=[["Restaurant, café or bakery",[7,8,1,2,13]],["Online store",[1,2,5,8,13,9]],["Consultant, coach or freelancer",[0,2,9,13,12]],["Real estate agent",[1,2,4,9,7]],["Law, accounting or professional office",[19,0,12,9,13]],["Health or wellness practice",[20,12,1,9]],["Marketing or creative agency",[1,2,4,5,6,7]],["Contractor or home services",[1,8,9,12,13]],["Teacher, tutor or school",[22,21,0,18,12]],["Nonprofit or community group",[0,1,2,7,12]],["Content creator or influencer",[4,14,7,1,3]],["Starting a new company",[2,9,7,8,21,13]],["Student",[16,0,22,21,12]],["Something else",[0,9,12]]];
-const GOALS=[[0,"Write emails, posts or documents"],[1,"Create images or photos"],[2,"Make a logo or brand look"],[3,"Bring photos to life (animate)"],[4,"Make videos"],[5,"Make video ads"],[6,"Create an AI spokesperson / influencer"],[7,"Run my social media"],[8,"Answer customer questions automatically"],[9,"Get a website"],[10,"Design an app or website layout"],[11,"Build software or an app"],[12,"Take notes in meetings"],[13,"Save time on repetitive work"],[14,"Add voiceover or music"],[15,"Turn speech into text"],[16,"Research a topic"],[17,"Make sense of my spreadsheets"],[18,"Translate things"],[19,"Review contracts"],[20,"Medical notes"],[21,"Make presentations"],[22,"Study, teach or learn"],[23,"Find customers & sell more"]];
-let B={needs:[],level:"",budget:"",biz:"",text:"",go:false};
-function setBiz(v){B.biz=v;const x=BIZ.find(b=>b[0]===v);if(x)B.needs=x[1].slice();B.go=false;route()}
-function vBuilder(){
-  const res=B.go&&(B.needs.length||B.text)?buildStack():"";
-  return `<div class="panel"><h2 style="margin-top:0">🧩 Tell us about your business</h2>
-   <p>Answer a few quick questions in plain English. We'll suggest a starter set of AI tools that fit, no tech knowledge needed.</p>
-   <label class="l">1. What kind of business or work do you do?</label>
-   <select class="f" onchange="setBiz(this.value)"><option value="">Pick one…</option>${BIZ.map(b=>`<option ${B.biz===b[0]?"selected":""}>${esc(b[0])}</option>`).join("")}</select>
-   <p style="margin:14px 0 4px"><b>2. What would you like help with?</b> <span class="mute">(we pre-picked some; tap to change)</span></p>
-   <div>${GOALS.map(g=>`<span class="bneed ${B.needs.includes(g[0])?'on':''}" onclick="toggleNeed(${g[0]})">${esc(g[1])}</span>`).join("")}</div>
-   <div class="row" style="margin-top:12px">
-     <div><label class="l">3. How comfortable are you with technology?</label><br><select class="s" onchange="B.level=this.value;B.go=false;route()"><option value="" ${B.level===""?"selected":""}>No preference</option><option value="Beginner" ${B.level==="Beginner"?"selected":""}>I'm new to this, keep it simple</option><option value="Intermediate" ${B.level==="Intermediate"?"selected":""}>I'm okay with tech</option><option value="Advanced" ${B.level==="Advanced"?"selected":""}>I'm technical</option></select></div>
-     <div><label class="l">4. What can you spend per tool?</label><br><select class="s" onchange="B.budget=this.value;B.go=false;route()"><option value="" ${B.budget===""?"selected":""}>No limit</option><option value="0" ${B.budget==="0"?"selected":""}>Free only</option><option value="20" ${B.budget==="20"?"selected":""}>Up to about $20 a month</option></select></div>
-   </div>
-   <label class="l" style="margin-top:12px">5. Anything else we should know? <span class="mute">(optional, in your own words)</span></label>
-   <input type="text" id="b_text" value="${esc(B.text)}" placeholder="e.g. I sell handmade candles and I'm tired of answering the same questions" onchange="B.text=this.value" onkeydown="if(event.key==='Enter'){B.text=this.value;B.go=true;route()}">
-   <div style="margin-top:14px"><button class="btn" onclick="B.text=document.getElementById('b_text').value;B.go=true;route()">Show me my combo →</button></div>
-   ${B.go&&!B.needs.length&&!B.text?'<p class="warn">Pick a business type or at least one thing you want help with.</p>':""}</div>${res}`;
-}
-function toggleNeed(i){B.needs=B.needs.includes(i)?B.needs.filter(x=>x!==i):B.needs.concat(i);B.go=false;route()}
-function pickFor(q,n){
-  let base=all();
-  if(B.level){const lv=base.filter(p=>B.level==="Beginner"?p.level==="Beginner":B.level==="Intermediate"?p.level!=="Advanced":true);if(lv.length)base=lv}
-  if(B.budget==="0")base=base.filter(p=>p.free);else if(B.budget==="20")base=base.filter(p=>p.free||(p.from!=null&&p.from<=20));
-  let l=smartSearch(q+(B.level==="Beginner"?" beginner":"")+(B.budget==="0"?" free":""),base);
-  if(B.text){const bp=prep(B.text);l=l.map(p=>({p,s:score(p,prep(q))+score(p,bp)*0.3})).sort((a,b)=>b.s-a.s).map(x=>x.p)}
-  return l.slice(0,n);
-}
-let lastRec=[];
-function recBlock(t,emoji,q,used){
-  let c=pickFor(q,4).filter(p=>!used.has(p.id));if(!c.length)c=pickFor(q,1);
-  const top=c[0];if(!top)return "";used.add(top.id);lastRec.push(top.id);
-  return `<div class="sec"><h2>${emoji} ${esc(t)}</h2>
-      <div class="row" style="align-items:stretch"><div style="flex:1;min-width:260px;border:2px solid var(--brand);border-radius:12px;padding:12px"><span class="tag pick">Our pick for this</span>
-      <div class="row" style="margin-top:6px">${tile(top,'m')}<div><b style="cursor:pointer" onclick="nav('/p/${top.id}')">${esc(top.name)}</b><div class="mute">${esc(top.level)} · ${esc(priceLabel(top))}</div></div></div>
-      <p class="mute">${esc(top.what)}</p><div class="row">${subBtn(top)}<button class="btn alt" onclick="addStack('${top.id}')">+ Add to list</button></div></div>
-      <div style="flex:1;min-width:260px"><div class="mute" style="margin-bottom:6px">Other options</div>${c.slice(1,4).map(p=>`<a class="rec" style="display:block;border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:6px;color:var(--ink)" onclick="nav('/p/${p.id}')"><b>${esc(p.name)}</b> <span class="mute">· ${esc(p.level)} · ${esc(priceLabel(p))}</span></a>`).join("")||'<span class="mute">No other close matches.</span>'}</div></div></div>`;
-}
-function buildStack(){
-  lastRec=[];const used=new Set();let html="";
-  if(B.text)html+=recBlock("Based on what you told us","✨",B.text,used);
-  for(const i of B.needs){const g=GOALS.find(x=>x[0]===i);html+=recBlock(g[1],"•",TASKS[i][2],used)}
-  const est=lastRec.reduce((a,id)=>a+((byId(id)||{}).from||0),0);
-  return `<div class="panel"><h2 style="margin-top:0">Your starter combo${B.biz?` for: ${esc(B.biz.toLowerCase())}`:""}</h2><p><b>${lastRec.length}</b> tools · about <b>$${est}/month</b> if you pay for all of them <span class="mute">(many have free plans; prices are approximate)</span></p>
-    <button class="btn" onclick="lastRec.forEach(i=>{if(!stack.includes(i))stack.push(i)});S('stack',stack);counts();toast('Added all to My list')">Add all to My list</button>
-    <p class="mute" style="margin-top:8px">These are matches from our catalogue based on your answers, not independently tested rankings. Start with the free plans and see what you like.</p></div>${html}`;
-}
-// ---------- sell / suggest / stats / affiliates ----------
 function vSell(){
   return `<div class="panel"><h2 style="margin-top:0">Sell on AI Market</h2>
-  <div class="note">Prototype: submissions are saved in this browser only. A shared database (Supabase) is the next step so every visitor sees approved listings and a full seller portal.</div>
+  <div class="note">${USER?"You are signed in. Your listing is reviewed by the AI Market team before it appears publicly.":"Sign in to submit a listing. Listings are reviewed before they appear publicly."} ${USER?"":'<a onclick="openAuth()">Sign in</a>'}</div>
   <label class="l">Product name</label><input type="text" id="s_name">
   <label class="l">Website URL</label><input type="url" id="s_url" placeholder="https://">
   <label class="l">Category</label><select class="f" id="s_cat">${TAX.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join("")}</select>
   <label class="l">Short description</label><textarea id="s_desc" rows="3"></textarea>
   <label class="l">Pricing (e.g. Free plan, paid from $10/mo)</label><input type="text" id="s_price">
   <button class="btn" onclick="submitProduct()">Submit for review</button> <span id="s_msg" class="mute"></span></div>
-  <div class="panel"><h3 style="margin-top:0">Your submissions</h3><div class="grid">${subs.map(s=>`<div class="card"><h3>${esc(s.name)}</h3><div class="mute">${esc(s.desc)}</div><span class="tag">${s.approved?"Approved":"Pending approval"}</span><button class="btn alt" onclick="approve('${s.id}')">${s.approved?"Unapprove":"Approve (admin demo)"}</button></div>`).join("")||'<p class="mute">Nothing submitted yet.</p>'}</div></div>`;
+  <div class="panel"><h3 style="margin-top:0">Your submissions</h3><div class="grid">${MYSUBS.map(x=>`<div class="card"><h3>${esc(x.name)}</h3><div class="mute">${esc(x.description||"")}</div><span class="tag">${x.status==="approved"?"Approved":x.status==="rejected"?"Not approved":"Pending review"}</span></div>`).join("")||`<p class="mute">${USER?"Nothing submitted yet.":"Sign in to see your submissions."}</p>`}</div></div>`;
 }
-function submitProduct(){
-  const g=i=>document.getElementById(i).value.trim();
-  if(!g("s_name")||!/^https?:\/\//i.test(g("s_url"))||!g("s_desc")){document.getElementById("s_msg").textContent=" Please fill name, a URL starting with https://, and description.";return}
-  let dom="";try{dom=new URL(g("s_url")).hostname.replace(/^www\./,"")}catch(e){}
-  subs.push({id:"u"+Date.now(),name:g("s_name"),url:g("s_url"),domain:dom,cat:gName(g("s_cat")),pg:+g("s_cat"),g:[+g("s_cat")],s:[],also:[],desc:g("s_desc"),what:g("s_desc"),best:"",uses:"",level:"Beginner",model:"Freemium",from:null,free:/free/i.test(g("s_price")),api:false,pros:g("s_price")?"Pricing: "+g("s_price"):"",cons:"",approved:false});
-  S("subs",subs);route();toast("Submitted – pending approval");
+let MYSUBS=[];
+async function submitProduct(){
+  const g=i=>document.getElementById(i).value.trim(), m=document.getElementById("s_msg");
+  if(!USER){openAuth();return}
+  if(!g("s_name")||!/^https?:\/\//i.test(g("s_url"))||!g("s_desc")){m.textContent=" Please fill name, a URL starting with https://, and description.";return}
+  m.textContent=" Sending…";
+  const {error}=await sb.from("seller_submissions").insert({name:g("s_name"),url:g("s_url"),category_id:+g("s_cat"),description:g("s_desc"),pricing:g("s_price")});
+  if(error){m.textContent=" Could not submit: "+error.message;return}
+  await loadMine();route();toast("Submitted. Pending review.");
 }
-function approve(id){const s=subs.find(x=>x.id===id);s.approved=!s.approved;S("subs",subs);route()}
 function vSuggest(){
   return `<div class="panel"><h2 style="margin-top:0">Suggest an AI tool we're missing</h2>
   <p class="mute">Know a great AI tool that isn't listed? Tell us and we'll review it.</p>
@@ -673,6 +622,7 @@ async function sendSuggest(){
   const g=i=>document.getElementById(i).value.trim(), m=document.getElementById("g_msg");
   if(!g("g_name")||!/^https?:\/\//i.test(g("g_url"))){m.textContent=" Please add the tool name and a website starting with https://";return}
   const body={tool:g("g_name"),website:g("g_url"),about:g("g_desc"),email:g("g_mail")};
+  if(sb){const {error}=await sb.from("suggestions").insert({tool_name:body.tool,website:body.website,about:body.about,email:body.email});m.textContent=error?" Could not send right now: "+error.message:" Thank you! Suggestion received.";return}
   const list=L("suggestions",[]);list.push(body);S("suggestions",list);
   if(SUGGEST_ENDPOINT){try{const r=await fetch(SUGGEST_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)});m.textContent=r.ok?" Thank you! Suggestion received.":" Could not send right now.";return}catch(e){m.textContent=" Could not send right now.";return}}
   if(SUGGEST_EMAIL){location.href="mailto:"+SUGGEST_EMAIL+"?subject="+encodeURIComponent("Tool suggestion: "+body.tool)+"&body="+encodeURIComponent(body.website+"\n\n"+body.about);return}
@@ -739,6 +689,7 @@ function route(){
   else if(h==="/builder")html=vBuilder();
   else if(h==="/categories")html=vCategories();
   else if(h==="/sell")html=vSell();
+  else if(h==="/account")html=vAccount();
   else if(h==="/suggest")html=vSuggest();
   else if(h==="/stats")html=vStats();
   else if(h==="/affiliates")html=vAffiliates();
@@ -746,6 +697,95 @@ function route(){
   const y=window.scrollY;app.innerHTML=html;
   if((h==="/browse"||h==="/builder")&&app.dataset.last===h)window.scrollTo(0,y);else window.scrollTo(0,0);
   app.dataset.last=h;counts();
+}
+// ---------- accounts, reviews and shared data (Supabase) ----------
+let AMODE="in";
+function openAuth(){document.getElementById("authm").classList.add("on");document.getElementById("authMsg").textContent="";if(!sb)document.getElementById("authMsg").textContent="The accounts service could not be reached. Check your connection and refresh."}
+function closeAuth(){document.getElementById("authm").classList.remove("on")}
+function authTab(m){AMODE=m;document.getElementById("tabIn").classList.toggle("on",m==="in");document.getElementById("tabUp").classList.toggle("on",m==="up");document.getElementById("authBtn").textContent=m==="in"?"Sign in":"Create account";document.getElementById("authT").textContent=m==="in"?"Sign in":"Create your account";document.getElementById("a_pw").autocomplete=m==="in"?"current-password":"new-password"}
+async function authGo(){
+  const email=document.getElementById("a_mail").value.trim(), pw=document.getElementById("a_pw").value, msg=document.getElementById("authMsg");
+  if(!sb){msg.textContent="Accounts are unavailable right now.";return}
+  if(!/^\S+@\S+\.\S+$/.test(email)){msg.textContent="Please enter a valid email.";return}
+  if(pw.length<6){msg.textContent="Password must be at least 6 characters.";return}
+  msg.textContent="One moment…";
+  if(AMODE==="up"){
+    const {data,error}=await sb.auth.signUp({email,password:pw,options:{emailRedirectTo:location.origin+location.pathname}});
+    if(error){msg.textContent=error.message;return}
+    msg.textContent=(data&&data.session)?"Account created. You are signed in.":"Account created. Check your email and click the confirmation link, then come back and sign in.";
+    if(data&&data.session)closeAuth();
+  }else{
+    const {error}=await sb.auth.signInWithPassword({email,password:pw});
+    if(error){msg.textContent=error.message==="Email not confirmed"?"Please confirm your email first (check your inbox).":error.message;return}
+    closeAuth();toast("Signed in");
+  }
+}
+async function authReset(){
+  const email=document.getElementById("a_mail").value.trim(), msg=document.getElementById("authMsg");
+  if(!sb||!email){msg.textContent="Type your email above first.";return}
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+  msg.textContent=error?error.message:"If that email has an account, a reset link is on its way.";
+}
+function acctClick(){if(USER)nav("/account");else openAuth()}
+async function doSignOut(){if(sb)await sb.auth.signOut();nav("/")}
+function vAccount(){
+  if(!USER)return `<div class="panel"><h2 style="margin-top:0">Your account</h2><p>You are not signed in.</p><button class="btn" onclick="openAuth()">Sign in</button></div>`;
+  return `<div class="panel"><h2 style="margin-top:0">Your account</h2><p>Signed in as <b>${esc(USER.email)}</b></p>
+   <p class="mute">Your saved tools and My list are stored with your account and follow you to any device.</p>
+   <div class="row"><button class="btn alt" onclick="nav('/saved')">♥ Saved (${saved.length})</button><button class="btn alt" onclick="nav('/stack')">🛒 My list (${stack.length})</button><button class="btn alt" onclick="nav('/sell')">Sell on AI Market</button><button class="btn" onclick="doSignOut()">Sign out</button></div></div>
+   <div class="panel"><h3 style="margin-top:0">Your listings</h3>${MYSUBS.map(x=>`<div style="padding:6px 0;border-bottom:1px solid var(--line)"><b>${esc(x.name)}</b> <span class="tag">${x.status==="approved"?"Approved":x.status==="rejected"?"Not approved":"Pending review"}</span></div>`).join("")||'<p class="mute">No listings yet.</p>'}</div>`;
+}
+function setAcct(){const el=document.getElementById("acct");if(el)el.textContent=USER?"👤 "+USER.email.split("@")[0]:"👤 Sign in"}
+async function syncItem(kind,id,on){
+  if(!sb||!USER)return;
+  if(on)await sb.from("user_items").upsert({tool_id:String(id),kind},{onConflict:"user_id,tool_id,kind",ignoreDuplicates:true});
+  else await sb.from("user_items").delete().eq("tool_id",String(id)).eq("kind",kind);
+}
+async function loadReviews(){
+  if(!sb)return;
+  const {data,error}=await sb.from("reviews").select("id,tool_id,author,stars,body,user_id,created_at").order("created_at",{ascending:false}).limit(5000);
+  if(error||!data)return;
+  reviews={};data.forEach(x=>{(reviews[x.tool_id]=reviews[x.tool_id]||[]).push({id:x.id,who:x.author||"Member",stars:x.stars,text:x.body||"",uid:x.user_id,at:x.created_at})});
+}
+async function addReview(id){
+  const who=document.getElementById("r_who").value.trim()||"Member", text=document.getElementById("r_tx").value.trim();
+  if(!USER){openAuth();return}
+  if(!text){alert("Please write a short review.");return}
+  const {error}=await sb.from("reviews").upsert({tool_id:String(id),author:who,stars:+document.getElementById("r_st").value,body:text},{onConflict:"tool_id,user_id"});
+  if(error){alert("Could not post your review: "+error.message);return}
+  await loadReviews();route();toast("Review posted");
+}
+async function delReview(rid){
+  if(!sb||!USER)return;
+  const {error}=await sb.from("reviews").delete().eq("id",rid);
+  if(error){alert(error.message);return}
+  await loadReviews();route();
+}
+async function loadApproved(){
+  if(!sb)return;
+  const {data}=await sb.from("seller_submissions").select("id,name,url,category_id,description,pricing").eq("status","approved").limit(500);
+  subs=(data||[]).map(x=>{let dom="";try{dom=new URL(x.url).hostname.replace(/^www\./,"")}catch(e){}
+    const gid=x.category_id||47;return {id:"s-"+x.id,name:x.name,url:x.url,domain:dom,cat:gName(gid),pg:gid,g:[gid],s:[],also:[],desc:x.description||"",what:x.description||"",best:"",uses:"",level:"Beginner",model:"Freemium",from:null,free:/free/i.test(x.pricing||""),api:false,pros:x.pricing?"Pricing: "+x.pricing:"",cons:"",approved:true}});
+}
+async function loadMine(){
+  if(!sb||!USER){MYSUBS=[];return}
+  const {data}=await sb.from("seller_submissions").select("id,name,description,status").eq("user_id",USER.id).order("created_at",{ascending:false});
+  MYSUBS=data||[];
+}
+async function loadItems(){
+  if(!sb||!USER)return;
+  const {data}=await sb.from("user_items").select("tool_id,kind");
+  const rem=data||[];
+  const rs=rem.filter(x=>x.kind==="saved").map(x=>x.tool_id), rl=rem.filter(x=>x.kind==="list").map(x=>x.tool_id);
+  // keep anything saved on this device before signing in, and send it to the account
+  const addS=saved.filter(x=>!rs.includes(x)), addL=stack.filter(x=>!rl.includes(x));
+  if(addS.length||addL.length)await sb.from("user_items").upsert(addS.map(t=>({tool_id:String(t),kind:"saved"})).concat(addL.map(t=>({tool_id:String(t),kind:"list"}))),{onConflict:"user_id,tool_id,kind",ignoreDuplicates:true});
+  saved=Array.from(new Set(saved.concat(rs)));stack=Array.from(new Set(stack.concat(rl)));S("saved",saved);S("stack",stack);
+}
+async function onAuth(session){
+  USER=session&&session.user?session.user:null;setAcct();
+  if(USER){await loadItems();await loadMine()}else{MYSUBS=[]}
+  counts();if(P.length)route();
 }
 async function getJSON(u,fallback){try{const r=await fetch(u+"?v="+Date.now());if(!r.ok)throw 0;return await r.json()}catch(e){return fallback}}
 async function init(){
@@ -757,7 +797,17 @@ async function init(){
   if(!TOOLS){document.getElementById("app").innerHTML='<div class="panel"><b>Could not load tools.json.</b> Make sure tools.json was uploaded next to index.html in your GitHub repository.</div>';return}
   STATUS=await getJSON("status.json",{});AFF=await getJSON("affiliates.json",{});
   P=TOOLS;buildVocab();
+  try{if(window.supabase)sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}catch(e){sb=null}
   window.addEventListener("hashchange",route);route();
+  if(sb){
+    try{
+      await Promise.all([loadReviews(),loadApproved()]);
+      const {data}=await sb.auth.getSession();
+      await onAuth(data&&data.session);
+      sb.auth.onAuthStateChange((ev,session)=>{if(ev==="SIGNED_IN"||ev==="SIGNED_OUT"||ev==="TOKEN_REFRESHED"||ev==="USER_UPDATED"){const u=session&&session.user;if((u&&u.id)!==(USER&&USER.id))setTimeout(()=>onAuth(session),0)}});
+    }catch(e){}
+    route();
+  }
 }
 init();
 </script>
