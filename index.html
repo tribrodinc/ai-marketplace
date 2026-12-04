@@ -9,7 +9,9 @@
   *{box-sizing:border-box}
   body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
   a{color:var(--brand);text-decoration:none;cursor:pointer} a:hover{text-decoration:underline}
-  .top{background:var(--nav);color:#fff;display:grid;grid-template-columns:1fr minmax(260px,620px) 1fr;align-items:center;gap:12px 22px;padding:10px 18px;position:sticky;top:0;z-index:20}
+  .top{background:var(--nav);color:#fff;display:grid;grid-template-columns:auto minmax(320px,1fr) auto;align-items:center;gap:12px 22px;padding:10px 18px;position:sticky;top:0;z-index:20}
+  .midbar{display:flex;gap:10px;align-items:center;max-width:820px;width:100%;justify-self:center}.midbar .sbar{flex:1;min-width:0}
+  .combo{background:var(--gold);color:#000;border:0;border-radius:8px;padding:11px 16px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}.combo:hover{background:#f0a800}
   .nl{display:flex;gap:20px;align-items:center;justify-content:flex-end}
   .logo{font-weight:800;font-size:22px;color:#fff;cursor:pointer;white-space:nowrap} .logo b{color:var(--gold)}
   .sbar{display:flex;border-radius:8px;overflow:hidden}
@@ -101,7 +103,7 @@
   .cin{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line)}.cin input{flex:1;padding:9px;border:1px solid var(--line);border-radius:8px}
   .lc{display:none;position:absolute;bottom:5px;left:0;right:0;text-align:center;font-size:10px;font-weight:600;letter-spacing:0;color:#fffd}
   .tile.nologo .lc{display:block}.tile.l .lc{font-size:15px;bottom:12px}.tile.nologo.s span:first-child,.tile.nologo.m span:first-child{margin-top:-8px}
-  .subl{margin-left:12px}.subl .fl{font-size:13px}.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.catbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.catbox h3{margin:0 0 8px;cursor:pointer}.catbox a{display:inline-block;margin:2px 10px 2px 0;font-size:13px;cursor:pointer}.catbox a.z{color:var(--mute)}
+  .subl{margin-left:12px}.subl .fl{font-size:13px}.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.catbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.catbox h3{margin:0;font-size:16px}.catbox summary::-webkit-details-marker{display:none}.catbox a{display:inline-block;margin:2px 10px 2px 0;font-size:13px;cursor:pointer}.catbox a.z{color:var(--mute)}
   /* --- cleaner cards, filters, layout --- */
   .tile.x{width:68px;height:68px;flex:none;font-size:20px;letter-spacing:0;border-radius:12px}
   .tile.x img{width:40px;height:40px;padding:4px;border-radius:9px}
@@ -145,7 +147,7 @@
   .banner{padding:30px 34px}.banner h1{font-size:30px}
   .tiles{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
   .ctile{padding:14px 10px;font-size:13px}
-  @media(max-width:1000px){.top{grid-template-columns:auto minmax(0,1fr)}.nl{min-width:0;overflow-x:auto;gap:14px;white-space:nowrap}.sbar{order:5;grid-column:1/-1}}
+  @media(max-width:1000px){.top{grid-template-columns:auto minmax(0,1fr)}.nl{min-width:0;overflow-x:auto;gap:14px;white-space:nowrap}.midbar{order:5;grid-column:1/-1;max-width:none}}
   @media(max-width:800px){.side{display:none;position:static;max-height:none}.side.open{display:block}.fbtn{display:inline-block}}
   footer{background:var(--nav);color:#c9d2e3;text-align:center;font-size:12px;padding:26px 18px;line-height:1.6}
   footer a{color:#c9d2e3}
@@ -154,12 +156,12 @@
 <body>
 <div class="top">
   <div class="logo" onclick="nav('/')">AI<b>Market</b></div>
-  <div class="sbar">
+  <div class="midbar"><div class="sbar">
     <select id="hc"></select>
     <input id="hq" placeholder="Describe what you want to do, e.g. &quot;make a logo&quot; or &quot;summarize meetings&quot;" onkeydown="if(event.key==='Enter')doSearch()">
     <button onclick="doSearch()" aria-label="Search">🔍</button>
-  </div>
-  <div class="nl"><span class="tl" onclick="nav('/builder')">🧩 Find my combo</span>
+  </div><button class="combo" onclick="nav('/builder')">🧩 Find my combo</button></div>
+  <div class="nl">
   <span class="tl" onclick="nav('/categories')">☰ All categories</span>
   <span class="tl" onclick="nav('/saved')">♥ Saved<span class="count" id="nSaved">0</span></span>
   <span class="tl" onclick="nav('/stack')">🛒 My list<span class="count" id="nStack">0</span></span></div>
@@ -173,7 +175,7 @@
 <footer>
   Some links on this site may be affiliate links; we may earn a commission at no extra cost to you. Affiliate relationships never change how tools are ranked.<br>
   Descriptions and prices are summaries and can change; always confirm on the vendor's website. Product names and logos belong to their owners. AI Market is an independent research prototype.<br>
-  <a onclick="nav('/suggest')">Suggest a tool</a> · <a onclick="nav('/sell')">Sell on AI Market</a> · <a onclick="nav('/stats')">Click stats</a> · <a onclick="nav('/affiliates')">Owner tools</a>
+  <a onclick="nav('/suggest')">Suggest a tool</a> · <a onclick="nav('/sell')">Sell on AI Market</a> · Site version 6 · <a onclick="nav('/stats')">Click stats</a> · <a onclick="nav('/affiliates')">Owner tools</a>
 </footer>
 
 <script>
@@ -200,7 +202,7 @@ const S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let reviews=L("reviews",{}), subs=L("subs",[]), stack=L("stack",[]), saved=L("saved",[]), recent=L("recent",[]), cmp=[];
 const blankF=()=>({cat:"All",sub:"",q:"",free:false,models:[],levels:[],rating:0,api:false,sort:"featured",budget:"",live:false,limit:24});
-let VIEW="grid", SEC={cat:true,price:true,level:true,more:false}, FOPEN=false;
+let VIEW="grid", SEC={cat:true,catlist:false,price:true,level:true,more:false}, FOPEN=false;
 let F=blankF();
 const resetF=o=>{F=Object.assign(blankF(),o||{})};
 let didYouMean="";
@@ -384,7 +386,8 @@ function catCount(c){return all().filter(p=>inCat(p,c)).length}
 function subCount(sid){return all().filter(p=>inSub(p,sid)).length}
 function vCategories(){
   return `<h2>All categories</h2><p class="mute">${TAX.length} categories, ${TAX.reduce((a,g)=>a+g.subs.length,0)} subcategories. Greyed-out subcategories have no tools yet; we are adding more all the time. <a onclick="nav('/suggest')">Suggest a tool</a>.</p>
-  <div class="catgrid">${TAX.map(g=>`<div class="catbox"><h3 onclick="goCat(${g.id})">${g.emoji} ${esc(g.name)} <span class="mute" style="font-weight:400;font-size:13px">(${catCount(g.id)})</span></h3>${g.subs.map(s=>{const n=subCount(s.id);return `<a class="${n?'':'z'}" onclick="goCat(${g.id},'${s.id}')">${esc(s.name)}${n?` (${n})`:''}</a>`}).join("")}</div>`).join("")}</div>`;
+  <div class="row" style="margin-bottom:10px"><button class="btn alt sm" onclick="document.querySelectorAll('.catbox details').forEach(d=>d.open=true)">Expand all</button><button class="btn alt sm" onclick="document.querySelectorAll('.catbox details').forEach(d=>d.open=false)">Collapse all</button></div>
+  <div class="catgrid">${TAX.map(g=>`<div class="catbox"><details><summary style="cursor:pointer;list-style:none"><h3 style="display:inline">${g.emoji} ${esc(g.name)}</h3> <span class="mute">(${catCount(g.id)} tools · ${g.subs.length} subcategories) ▾</span></summary><div style="margin-top:8px"><a onclick="goCat(${g.id})"><b>See all ${catCount(g.id)} →</b></a><br>${g.subs.map(s=>{const n=subCount(s.id);return `<a class="${n?'':'z'}" onclick="goCat(${g.id},'${s.id}')">${esc(s.name)}${n?` (${n})`:''}</a>`}).join("")}</div></details></div>`).join("")}</div>`;
 }
 function vHome(){
   const free=all().filter(p=>p.free&&p.pg!==undefined).slice(0,12);
@@ -419,6 +422,12 @@ function filtered(){
   if(F.sort==="name")l.sort((a,b)=>a.name.localeCompare(b.name));
   else if(F.sort==="rating")l.sort((a,b)=>avg(b.id)-avg(a.id)||a.name.localeCompare(b.name));
   else if(F.sort==="low")l.sort((a,b)=>(a.from??(a.free?0:999))-(b.from??(b.free?0:999)));
+  else if(F.sort==="high")l.sort((a,b)=>(b.from??-1)-(a.from??-1)||a.name.localeCompare(b.name));
+  else if(F.sort==="namez")l.sort((a,b)=>b.name.localeCompare(a.name));
+  else if(F.sort==="reviews")l.sort((a,b)=>rv(b.id).length-rv(a.id).length||a.name.localeCompare(b.name));
+  else if(F.sort==="freefirst")l.sort((a,b)=>(b.free-a.free)||a.name.localeCompare(b.name));
+  else if(F.sort==="easy"){const o={Beginner:0,Intermediate:1,Advanced:2};l.sort((a,b)=>o[a.level]-o[b.level]||a.name.localeCompare(b.name))}
+  else if(F.sort==="expert"){const o={Beginner:2,Intermediate:1,Advanced:0};l.sort((a,b)=>o[a.level]-o[b.level]||a.name.localeCompare(b.name))}
   else if(!F.q)l.sort((a,b)=>(isPick(b)-isPick(a))||(isPartner(b)-isPartner(a))||a.name.localeCompare(b.name));
   return l;
 }
@@ -451,7 +460,8 @@ function vBrowse(){
   const MODELS=[["Freemium","Free plan + paid upgrades"],["Free trial","Free trial"],["Open source / free","Free / open source"],["Pay-as-you-go","Pay as you go"],["Paid","Paid only"],["Contact sales","Contact for pricing"]];
   const LEVELS=[["Beginner","Beginner-friendly"],["Intermediate","Some experience"],["Advanced","Experts / developers"]];
   const catList=[["All","All categories",QSET.length]].concat(TAX.map(g=>[String(g.id),g.name,QSET.filter(p=>inCat(p,g.id)).length]));
-  const catHtml=`<div class="catbox2">${catList.map(c=>`<div class="fl ${F.cat===c[0]?'on':''}" onclick="goCat('${c[0]}')">${esc(c[1])}<span>${c[2]}</span></div>${F.cat===c[0]&&c[0]!=="All"?`<div class="subl"><div class="fl ${F.sub?'':'on'}" onclick="setF('sub','')">Everything here</div>${gById(c[0]).subs.map(sb=>{const n=QSET.filter(p=>inSub(p,sb.id)).length;return `<div class="fl ${F.sub===sb.id?'on':''}" ${n?'':'style="opacity:.45"'} onclick="setF('sub','${sb.id}')">${esc(sb.name)}<span>${n}</span></div>`}).join("")}</div>`:""}`).join("")}</div>`;
+  const curName=F.cat==="All"?"All categories":gName(F.cat);
+  const catHtml=`<div class="mute" style="margin:6px 0">Showing: <b>${esc(curName)}</b></div>${F.cat!=="All"&&gById(F.cat)?`<div class="subl" style="margin-left:0">${gById(F.cat).subs.map(sb=>{const n=QSET.filter(p=>inSub(p,sb.id)).length;return `<div class="fl ${F.sub===sb.id?'on':''}" ${n?'':'style="opacity:.45"'} onclick="setF('sub','${sb.id}')">${esc(sb.name)}<span>${n}</span></div>`}).join("")}</div>`:""}<details ${SEC.catlist?"open":""} ontoggle="SEC.catlist=this.open" style="border:0;padding:6px 0"><summary style="font-weight:600;color:var(--brand)">${F.cat==="All"?"Pick a category":"Change category"} (${TAX.length})</summary><div class="catbox2">${catList.map(c=>`<div class="fl ${F.cat===c[0]?'on':''}" onclick="goCat('${c[0]}')">${esc(c[1])}<span>${c[2]}</span></div>${F.cat===c[0]&&c[0]!=="All"?`<div class="subl"><div class="fl ${F.sub?'':'on'}" onclick="setF('sub','')">Everything here</div>${gById(c[0]).subs.map(sb=>{const n=QSET.filter(p=>inSub(p,sb.id)).length;return `<div class="fl ${F.sub===sb.id?'on':''}" ${n?'':'style="opacity:.45"'} onclick="setF('sub','${sb.id}')">${esc(sb.name)}<span>${n}</span></div>`}).join("")}</div>`:""}`).join("")}</div></details>`;
   return `<div class="browse">
    <div class="side ${FOPEN?'open':''}" id="side">
      ${sec("cat","Category",catHtml)}
@@ -470,10 +480,7 @@ function vBrowse(){
      <div class="top-controls"><div><b style="font-size:18px">${l.length}</b> tools${F.cat!=="All"?` in <b>${esc(gName(F.cat))}</b>`:""}${F.q?` for "<b>${esc(F.q)}</b>"`:""}${it.level?` · for ${it.level.toLowerCase()}s`:""}${it.free?" · free options first":""}</div>
        <div class="row"><button class="btn alt fbtn" onclick="FOPEN=!FOPEN;document.getElementById('side').classList.toggle('open',FOPEN)">☰ Filters${chips.length?` (${chips.length})`:""}</button>
         <select class="s" onchange="setF('sort',this.value)" title="Sort">
-        <option value="featured" ${F.sort==="featured"?"selected":""}>${F.q?"Best match":"Featured"}</option>
-        <option value="rating" ${F.sort==="rating"?"selected":""}>Customer rating</option>
-        <option value="low" ${F.sort==="low"?"selected":""}>Price: low to high</option>
-        <option value="name" ${F.sort==="name"?"selected":""}>Name A–Z</option></select>
+        ${[["featured",F.q?"Best match":"Featured"],["rating","Highest rated"],["reviews","Most reviews"],["low","Price: low to high"],["high","Price: high to low"],["freefirst","Free options first"],["easy","Easiest to use first"],["expert","Most advanced first"],["name","Name A–Z"],["namez","Name Z–A"]].map(o=>`<option value="${o[0]}" ${F.sort===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select>
         <span class="vt"><button class="${VIEW==='grid'?'on':''}" title="Grid" onclick="setView('grid')">▦</button><button class="${VIEW==='list'?'on':''}" title="List" onclick="setView('list')">☰</button></span></div></div>
      ${chips.length?`<div class="achips">${chips.map(c=>`<span class="ach" onclick="${c[1]}">${esc(c[0])} <b>×</b></span>`).join("")}${chips.length>1?`<a onclick="resetF({q:'',cat:'All'});document.getElementById('hq').value='';route()" style="font-size:13px;margin-left:4px">Clear all</a>`:""}</div>`:""}
      ${F.sub?'':F.cat!=="All"&&gById(F.cat)?`<div class="achips">${gById(F.cat).subs.filter(sb=>QSET.some(p=>inSub(p,sb.id))).slice(0,14).map(sb=>`<span class="pill" style="font-size:13px;padding:5px 11px" onclick="setF('sub','${sb.id}')">${esc(sb.name)}</span>`).join("")}</div>`:""}
