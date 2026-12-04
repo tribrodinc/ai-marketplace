@@ -5,224 +5,596 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Market – Every AI product. One marketplace.</title>
 <style>
-  :root{--bg:#f7f7fb;--card:#fff;--ink:#14142b;--mute:#6b6b85;--line:#e5e5ef;--brand:#5b4bff;--brand2:#8a7dff;--ok:#12a150}
+  :root{--bg:#eef0f5;--card:#fff;--ink:#0f1b2d;--mute:#5d6b82;--line:#dde1ea;--nav:#0f1b2d;--nav2:#1b2a44;--brand:#5b4bff;--brand-d:#4639d6;--gold:#ffb703;--ok:#0a8f4d;--bad:#c62828}
   *{box-sizing:border-box}
   body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-  header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-  .nav{max-width:1100px;margin:auto;display:flex;align-items:center;gap:20px;padding:14px 20px}
-  .logo{font-weight:800;font-size:20px;color:var(--brand)}
-  .nav a{color:var(--ink);text-decoration:none;font-size:14px;cursor:pointer}
-  .spacer{flex:1}
-  .btn{background:var(--brand);color:#fff;border:0;padding:9px 16px;border-radius:8px;font-size:14px;cursor:pointer}
-  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--brand)}
-  .btn:disabled{opacity:.4;cursor:not-allowed}
-  .hero{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;text-align:center;padding:56px 20px}
-  .hero h1{margin:0 0 8px;font-size:38px}
-  .hero p{margin:0 0 22px;opacity:.9}
-  .search{max-width:620px;margin:auto;display:flex;gap:8px}
-  .search input{flex:1;padding:14px 16px;border-radius:10px;border:0;font-size:16px}
-  main{max-width:1100px;margin:auto;padding:24px 20px 80px}
-  .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
-  .chip{padding:7px 14px;border:1px solid var(--line);background:#fff;border-radius:99px;font-size:13px;cursor:pointer}
-  .chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
-  select{padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:#fff}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
-  .card h3{margin:0;font-size:17px;cursor:pointer}
-  .card h3:hover{color:var(--brand)}
-  .tag{font-size:11px;background:#eeecff;color:var(--brand);padding:2px 8px;border-radius:99px;display:inline-block}
-  .tag.free{background:#e3f7ec;color:var(--ok)}
+  a{color:var(--brand);text-decoration:none;cursor:pointer} a:hover{text-decoration:underline}
+  .top{background:var(--nav);color:#fff;display:flex;align-items:center;gap:14px;padding:10px 18px;position:sticky;top:0;z-index:20}
+  .logo{font-weight:800;font-size:22px;color:#fff;cursor:pointer;white-space:nowrap} .logo b{color:var(--gold)}
+  .sbar{flex:1;display:flex;max-width:760px;border-radius:8px;overflow:hidden}
+  .sbar select{border:0;background:#e6e9f0;padding:0 8px;font-size:13px;max-width:130px}
+  .sbar input{flex:1;border:0;padding:11px 12px;font-size:15px;min-width:0}
+  .sbar button{border:0;background:var(--gold);padding:0 18px;font-size:16px;cursor:pointer}
+  .tl{color:#fff;font-size:13px;cursor:pointer;white-space:nowrap} .tl:hover{text-decoration:underline}
+  .count{background:var(--gold);color:#000;border-radius:99px;font-size:11px;font-weight:700;padding:1px 7px;margin-left:3px}
+  .sub{background:var(--nav2);color:#fff;display:flex;gap:18px;padding:8px 18px;font-size:13px;overflow-x:auto;white-space:nowrap}
+  .sub span{cursor:pointer;opacity:.9} .sub span:hover{opacity:1;text-decoration:underline}
+  #app{max-width:1360px;margin:auto;padding:16px 18px 90px}
+  .banner{background:linear-gradient(120deg,#2a1fbf,#5b4bff 55%,#8a7dff);color:#fff;border-radius:14px;padding:34px;margin-bottom:16px}
+  .banner h1{margin:0 0 6px;font-size:32px} .banner p{margin:0;opacity:.92}
+  .chipx{display:inline-block;background:#ffffff30;color:#fff;border-radius:99px;padding:5px 12px;font-size:13px;margin:4px 6px 0 0;cursor:pointer}
+  .chipx:hover{background:#ffffff55}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .ctile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 10px;text-align:center;cursor:pointer;font-weight:600;font-size:14px}
+  .ctile:hover{border-color:var(--brand);box-shadow:0 2px 10px #0001}
+  .ctile i{display:block;font-style:normal;font-size:26px;margin-bottom:6px}
+  .ctile small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+  .tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+  .task{background:#f6f5ff;border:1px solid #e0dcff;border-radius:10px;padding:12px;cursor:pointer;font-size:14px;font-weight:600}
+  .task:hover{background:#ece9ff} .task i{font-style:normal;margin-right:6px}
+  .sec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+  .sec h2{margin:0 0 12px;font-size:20px;display:flex;justify-content:space-between;align-items:baseline}
+  .sec h2 small{font-size:13px;font-weight:400}
+  .hscroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px}
+  .hscroll .card{min-width:225px;max-width:225px}
+  .browse{display:grid;grid-template-columns:240px 1fr;gap:16px}
+  @media(max-width:800px){.browse{grid-template-columns:1fr}.top{flex-wrap:wrap}.sbar{order:5;flex-basis:100%}.pd,.pd2{grid-template-columns:1fr!important}}
+  .side{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;align-self:start;font-size:14px}
+  .side h4{margin:14px 0 6px;font-size:14px} .side h4:first-child{margin-top:0}
+  .side label{display:block;padding:3px 0;cursor:pointer}
+  .side .fl{padding:3px 0;cursor:pointer;display:flex;justify-content:space-between} .side .fl.on{font-weight:700;color:var(--brand)} .side .fl span{color:var(--mute);font-weight:400}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px;position:relative}
+  .card:hover{box-shadow:0 3px 14px #0002}
+  .card h3{margin:0;font-size:16px;cursor:pointer;line-height:1.25} .card h3:hover{color:var(--brand)}
+  .heart{position:absolute;top:8px;right:10px;font-size:20px;cursor:pointer;background:#fff;border-radius:50%;line-height:1;padding:3px;color:#999}
+  .heart.on{color:#e0245e}
+  .tile{border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;letter-spacing:1px;cursor:pointer;overflow:hidden;position:relative}
+  .tile.s{height:100px;font-size:34px} .tile.l{height:240px;font-size:80px} .tile.m{height:70px;font-size:24px}
+  .tile img{background:#fff;border-radius:14px;padding:10px;box-shadow:0 2px 8px #0003}
+  .tile.s img{width:62px;height:62px} .tile.l img{width:140px;height:140px;border-radius:24px;padding:16px} .tile.m img{width:46px;height:46px;padding:6px;border-radius:10px}
+  .tag{font-size:11px;background:#eeecff;color:var(--brand);padding:2px 8px;border-radius:99px;display:inline-block;margin:0 4px 4px 0}
+  .tag.free{background:#e0f6ea;color:var(--ok)} .tag.pick{background:#fff1d6;color:#9a5b00} .tag.part{background:#ffe3ea;color:#b0123f}
   .mute{color:var(--mute);font-size:13px}
-  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .stars{color:#f5a623;letter-spacing:1px}
-  .view{display:none}.view.on{display:block}
+  .price{font-size:15px;font-weight:700}
+  .btn{background:var(--brand);color:#fff;border:0;padding:9px 14px;border-radius:8px;font-size:14px;cursor:pointer;display:inline-block;text-align:center}
+  .btn:hover{background:var(--brand-d);text-decoration:none}
+  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--brand)} .btn.alt:hover{background:#f3f1ff}
+  .btn.gold{background:var(--gold);color:#000} .btn.gold:hover{background:#f0a800}
+  .btn.block{display:block;width:100%;margin:6px 0}
+  .btn.sm{padding:5px 10px;font-size:12px}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .top-controls{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+  select.s{padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:#fff}
+  .pd{display:grid;grid-template-columns:280px 1fr 280px;gap:22px;align-items:start}
+  .pd2{display:grid;grid-template-columns:260px 1fr;gap:26px}
+  .buybox{border:1px solid var(--line);border-radius:12px;padding:16px}
+  .crumb{font-size:13px;color:var(--mute);margin-bottom:10px} .crumb a{cursor:pointer}
   table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
-  th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left;font-size:14px;vertical-align:top}
-  th{background:#fafaff}
-  .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px}
-  input[type=text],input[type=url],textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;margin:4px 0 12px}
-  label{font-size:13px;font-weight:600}
-  .bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:12px 20px;display:none;justify-content:center;gap:14px;align-items:center}
-  .bar.on{display:flex}
-  .note{background:#fff8e1;border:1px solid #ffe08a;padding:10px 14px;border-radius:10px;font-size:13px;margin-bottom:16px}
-  footer{text-align:center;color:var(--mute);font-size:12px;padding:30px}
+  th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;font-size:14px;vertical-align:top}
+  th{background:#f6f7fb}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+  input[type=text],input[type=url],textarea,select.f{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;margin:4px 0 12px;background:#fff}
+  label.l{font-size:13px;font-weight:600}
+  .hist{display:grid;grid-template-columns:50px 1fr 40px;gap:6px;align-items:center;font-size:13px;margin:3px 0}
+  .hb{background:#e6e9f0;border-radius:4px;height:12px;overflow:hidden}.hb i{display:block;height:100%;background:var(--gold)}
+  .cbar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:12px 20px;display:none;justify-content:center;gap:14px;align-items:center;z-index:30}
+  .cbar.on{display:flex}
+  .note{background:#fff8e1;border:1px solid #ffe08a;padding:10px 14px;border-radius:10px;font-size:13px;margin-bottom:14px}
+  .fix{background:#eef6ff;border:1px solid #b9d7ff;padding:9px 14px;border-radius:10px;font-size:14px;margin-bottom:12px}
+  .stackrow{display:grid;grid-template-columns:80px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+  .clamp{font-size:13px;color:#33415a;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;min-height:68px}
+  .okc{color:var(--ok);font-weight:600} .warn{color:#b26a00;font-weight:600}
+  .bneed{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 13px;margin:4px 6px 4px 0;cursor:pointer;font-size:14px}
+  .bneed.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  #chatFab{position:fixed;right:18px;bottom:18px;z-index:40;background:var(--brand);color:#fff;border:0;border-radius:99px;padding:13px 20px;font-size:15px;cursor:pointer;box-shadow:0 4px 16px #0004}
+  #chat{position:fixed;right:18px;bottom:18px;width:350px;max-width:calc(100vw - 36px);height:480px;background:#fff;border:1px solid var(--line);border-radius:14px;z-index:41;display:none;flex-direction:column;box-shadow:0 8px 30px #0004;overflow:hidden}
+  #chat.on{display:flex}
+  .ch{background:var(--nav);color:#fff;padding:12px 14px;font-weight:700}
+  #chatLog{flex:1;overflow-y:auto;padding:12px;font-size:14px;display:flex;flex-direction:column;gap:8px}
+  .msg{padding:8px 11px;border-radius:12px;max-width:92%;line-height:1.35}
+  .msg.bot{background:#eef0f7;align-self:flex-start}.msg.me{background:var(--brand);color:#fff;align-self:flex-end}
+  .rec{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:6px;color:var(--ink);cursor:pointer}
+  .rec:hover{border-color:var(--brand);text-decoration:none}
+  .cin{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line)}.cin input{flex:1;padding:9px;border:1px solid var(--line);border-radius:8px}
+  footer{background:var(--nav);color:#c9d2e3;text-align:center;font-size:12px;padding:26px 18px;line-height:1.6}
+  footer a{color:#c9d2e3}
 </style>
 </head>
 <body>
-<header><div class="nav">
-  <div class="logo" onclick="show('home')" style="cursor:pointer">AI Market</div>
-  <a onclick="show('home')">Explore</a>
-  <a onclick="show('compare')">Compare</a>
-  <a onclick="show('sell')">Sell</a>
-  <div class="spacer"></div>
-  <button class="btn alt" onclick="show('sell')">List your AI product</button>
-</div></header>
-
-<section class="hero" id="hero">
-  <h1>Every AI product. One marketplace.</h1>
-  <p>Discover, compare and access the world's AI tools in one place.</p>
-  <div class="search"><input id="q" placeholder="What do you want AI to help you with?" oninput="render()"></div>
-</section>
-
-<main>
-  <div id="home" class="view on">
-    <div class="filters" id="cats"></div>
-    <div class="filters">
-      <span class="mute">Price:</span>
-      <select id="price" onchange="render()">
-        <option value="">Any</option><option value="free">Has a free plan</option><option value="paid">Paid only</option>
-      </select>
-      <span class="mute">Sort:</span>
-      <select id="sort" onchange="render()">
-        <option value="rating">Top rated</option><option value="name">Name A–Z</option>
-      </select>
-      <span class="mute" id="count"></span>
-    </div>
-    <div class="grid" id="grid"></div>
+<div class="top">
+  <div class="logo" onclick="nav('/')">AI<b>Market</b></div>
+  <div class="sbar">
+    <select id="hc"></select>
+    <input id="hq" placeholder="Describe what you want to do, e.g. &quot;make a logo&quot; or &quot;summarize meetings&quot;" onkeydown="if(event.key==='Enter')doSearch()">
+    <button onclick="doSearch()" aria-label="Search">🔍</button>
   </div>
-
-  <div id="detail" class="view"></div>
-
-  <div id="compare" class="view">
-    <h2>Compare products</h2>
-    <p class="mute">Tick "Compare" on up to 4 products on the Explore page, then come back here.</p>
-    <div id="cmpTable"></div>
-  </div>
-
-  <div id="sell" class="view">
-    <h2>List your AI product</h2>
-    <div class="note">Submissions are saved on this device only in this prototype. A real shared database (Supabase) can be connected later.</div>
-    <div class="panel">
-      <label>Product name</label><input type="text" id="s_name">
-      <label>Website URL</label><input type="url" id="s_url" placeholder="https://">
-      <label>Category</label><select id="s_cat"></select><br><br>
-      <label>Short description</label><textarea id="s_desc" rows="3"></textarea>
-      <label>Pricing (e.g. Free tier, paid from $10/mo)</label><input type="text" id="s_price">
-      <button class="btn" onclick="submitProduct()">Submit for review</button>
-      <span id="s_msg" class="mute"></span>
-    </div>
-    <h3>Your submissions</h3>
-    <div id="subs" class="grid"></div>
-  </div>
-</main>
-
-<div class="bar" id="bar"><span id="barTxt"></span><button class="btn" onclick="show('compare')">Compare now</button><button class="btn alt" onclick="clearCmp()">Clear</button></div>
-<footer>AI Market – research prototype. Prices and features are approximate; always check the vendor's website. Product names belong to their owners.</footer>
+  <span class="tl" onclick="nav('/builder')">🧩 Stack builder</span>
+  <span class="tl" onclick="nav('/suggest')">Suggest a tool</span>
+  <span class="tl" onclick="nav('/sell')">Sell</span>
+  <span class="tl" onclick="nav('/saved')">♥ Saved<span class="count" id="nSaved">0</span></span>
+  <span class="tl" onclick="nav('/stack')">🛒 My stack<span class="count" id="nStack">0</span></span>
+</div>
+<div class="sub" id="subnav"></div>
+<div id="app"><div class="panel">Loading catalogue…</div></div>
+<button id="chatFab" onclick="toggleChat()">💬 Help me choose</button>
+<div id="chat"><div class="ch">Tool finder <span onclick="toggleChat()" style="cursor:pointer;float:right">✕</span></div><div id="chatLog"></div>
+ <div class="cin"><input id="chatIn" placeholder="Describe what you need…" onkeydown="if(event.key==='Enter')chatSend()"><button class="btn" onclick="chatSend()">Send</button></div></div>
+<div class="cbar" id="cbar"><span id="cbTxt"></span><button class="btn" onclick="nav('/compare')">Compare now</button><button class="btn alt" onclick="clearCmp()">Clear</button></div>
+<footer>
+  Some links on this site may be affiliate links; we may earn a commission at no extra cost to you. Affiliate relationships never change how tools are ranked.<br>
+  Descriptions and prices are summaries and can change; always confirm on the vendor's website. Product names and logos belong to their owners. AI Market is an independent research prototype.<br>
+  <a onclick="nav('/stats')">Click stats</a> · <a onclick="nav('/affiliates')">Owner tools</a>
+</footer>
 
 <script>
-const P=[
- // name, category, blurb, pricing, free?, url, strengths, limits, api
- ["ChatGPT","Writing","General-purpose AI assistant for writing, analysis and coding.","Free tier; paid plans from ~$20/mo",1,"https://chatgpt.com","Versatile, large ecosystem, custom GPTs","Free tier has usage caps",1],
- ["Claude","Writing","AI assistant strong at long documents, writing and coding.","Free tier; paid plans from ~$20/mo",1,"https://claude.ai","Long context, careful writing, coding","Free tier has usage caps",1],
- ["Gemini","Writing","Google's AI assistant, integrated with Google apps.","Free tier; paid plans available",1,"https://gemini.google.com","Google Workspace integration, multimodal","Features vary by region/plan",1],
- ["Perplexity","Research","AI answer engine that cites web sources.","Free tier; Pro plan available",1,"https://www.perplexity.ai","Cited answers, fast research","Verify sources yourself",1],
- ["Notion AI","Writing","AI writing and Q&A inside Notion workspaces.","Add-on to Notion plans",0,"https://www.notion.com/product/ai","Works on your own notes and docs","Requires Notion",0],
- ["Grammarly","Writing","AI writing assistant for grammar, tone and clarity.","Free tier; premium paid",1,"https://www.grammarly.com","Easy everywhere-editing","Less suited to long creative work",0],
- ["Jasper","Writing","AI content platform for marketing teams.","Paid plans only",0,"https://www.jasper.ai","Brand voice, marketing templates","Pricier than general assistants",1],
- ["Midjourney","Images","High-quality AI image generation.","Paid plans only",0,"https://www.midjourney.com","Distinctive, high-quality art style","No free plan; learning curve",0],
- ["DALL·E / ChatGPT Images","Images","Image generation inside ChatGPT.","Included in ChatGPT plans",1,"https://chatgpt.com","Easy prompts via chat","Usage limits",1],
- ["Adobe Firefly","Images","Generative image tools from Adobe, built into Creative Cloud.","Free tier; credits with plans",1,"https://firefly.adobe.com","Commercial-use focus, Adobe integration","Credit-based",1],
- ["Canva Magic Studio","Images","AI design tools inside Canva.","Free tier; Pro paid",1,"https://www.canva.com","Great for non-designers","Advanced AI needs paid plan",0],
- ["Stable Diffusion (Stability AI)","Images","Open image models you can run or use via API.","Free open models; hosted paid",1,"https://stability.ai","Open and customizable","Technical setup for local use",1],
- ["Runway","Video","AI video generation and editing.","Free credits; paid plans",1,"https://runwayml.com","Strong video generation tools","Credits run out quickly",1],
- ["Pika","Video","Text and image to short AI video.","Free tier; paid plans",1,"https://pika.art","Simple, fast short clips","Short clip lengths",0],
- ["Descript","Video","Edit video and podcasts by editing text.","Free tier; paid plans",1,"https://www.descript.com","Text-based editing","Learning curve on advanced features",0],
- ["HeyGen","Video","AI avatar and video translation.","Free tier; paid plans",1,"https://www.heygen.com","Avatars and dubbing","Credit limits",1],
- ["ElevenLabs","Voice","Realistic AI voice generation and cloning.","Free tier; paid plans",1,"https://elevenlabs.io","Natural voices, many languages","Character quotas",1],
- ["Otter.ai","Voice","AI meeting transcription and summaries.","Free tier; paid plans",1,"https://otter.ai","Meeting notes automatically","Free minutes limited",1],
- ["Suno","Voice","AI music generation from text prompts.","Free tier; paid plans",1,"https://suno.com","Full songs from prompts","Licensing terms vary by plan",0],
- ["GitHub Copilot","Coding","AI pair programmer inside your editor.","Free tier; paid plans",1,"https://github.com/features/copilot","Editor integration","Suggestions need review",1],
- ["Cursor","Coding","AI-first code editor.","Free tier; paid plans",1,"https://cursor.com","Codebase-aware editing","Usage limits on free plan",0],
- ["Replit","Coding","Browser-based coding with AI agent.","Free starter; paid plans",1,"https://replit.com","No install needed","Paid features/credits",0],
- ["Hugging Face","Models","Hub for open AI models, datasets and demos.","Free; paid for hosting",1,"https://huggingface.co","Huge open-source ecosystem","Technical audience",1],
- ["Zapier","Agents","Automate workflows between apps, with AI steps.","Free tier; paid plans",1,"https://zapier.com","Thousands of app connections","Complex flows get costly",1],
- ["Make","Agents","Visual automation builder.","Free tier; paid plans",1,"https://www.make.com","Visual, flexible","Learning curve",1],
- ["Salesforce Agentforce","Agents","Enterprise AI agents on Salesforce.","Enterprise pricing",0,"https://www.salesforce.com/agentforce","Deep CRM integration","Salesforce ecosystem only",1]
-].map((r,i)=>({id:i,name:r[0],cat:r[1],desc:r[2],price:r[3],free:!!r[4],url:r[5],pros:r[6],cons:r[7],api:!!r[8],seed:true}));
+// ============ YOUR SETTINGS ============
+// Affiliate links now live in affiliates.json (use Owner tools > Download affiliates.json). You can also paste a few here:
+const AFF_INLINE={};
+// Vendors with a signed agreement get a "Partner" badge: ["Jasper"]
+const PARTNERS=[];
+// Editor's picks on the home page
+const PICKS=["ChatGPT","Claude","Perplexity","Midjourney","ElevenLabs","GitHub Copilot","Gamma","NotebookLM","Cursor","Runway","Google Flow","Canva Magic Studio"];
+// "Suggest a tool" delivery: a Formspree URL, or an email address
+const SUGGEST_ENDPOINT="";
+const SUGGEST_EMAIL="";
+const REVIEWED="December 2026";
+// =======================================
 
-const CATS=["All","Writing","Images","Video","Voice","Coding","Research","Models","Agents"];
+const CATS=[["Writing","✍️"],["Images","🎨"],["Image Animation","🎞️"],["Video","🎬"],["UGC & AI Influencers","🧑‍🎤"],["Social Media","📱"],["Voice & Audio","🎙️"],["Coding","💻"],["UI/UX Design","🧩"],["Design","🖌️"],["Research","🔎"],["Productivity","📋"],["Business","📈"],["Agents & Automation","🤖"],["Models & APIs","🧠"],["Data","📊"],["Translation","🌐"],["Legal","⚖️"],["Healthcare","🩺"],["Website Builders","🌍"],["Education","🎓"]];
+const TASKS=[["✍️","Write emails & documents","write emails documents"],["🎨","Create an image","generate images"],["🖌️","Make a logo or brand","logo design brand kit"],["🎞️","Animate a photo","animate images"],["🎬","Make a video from text","video from text"],["📣","Make UGC video ads","ugc video ads"],["🧑‍🎤","Create an AI influencer","ai influencer avatar"],["📱","Manage social media","schedule posts social media management"],["💬","Build a chatbot for my business","customer support chatbot"],["🌍","Build a website","build a website"],["🧩","Design an app (UI/UX)","design app screens"],["💻","Write code or build an app","build apps write code"],["📝","Take meeting notes","meeting notes"],["⚙️","Automate repetitive work","automate tasks"],["🎙️","Voiceover or music","voiceover music"],["🎧","Transcribe audio","transcribe audio"],["🔎","Research a topic","research with sources"],["📊","Analyze a spreadsheet","analyze spreadsheets"],["🌐","Translate something","translate documents"],["⚖️","Review a contract","review contracts"],["🩺","Medical notes or symptoms","medical notes symptom checker"],["📽️","Make a presentation","presentations"],["🎓","Study, teach or learn","study homework tutoring"],["📈","Find leads & sell","sales outreach leads"]];
+const PRESETS={"Solo founder":[2,9,7,8,21,13],"Content creator":[4,14,7,1,3],"Small shop owner":[9,7,8,1,2],"Student":[16,0,22,21,12],"Freelancer":[0,2,9,13,12],"Teacher":[22,21,0,18]};
+
+let TOOLS=[], STATUS={}, AFF={}, P=[];
 const L=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 const S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let cat="All", cmp=[], reviews=L("reviews",{}), subs=L("subs",[]);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let reviews=L("reviews",{}), subs=L("subs",[]), stack=L("stack",[]), saved=L("saved",[]), recent=L("recent",[]), cmp=[];
+const blankF=()=>({cat:"All",q:"",price:"",rating:0,api:false,sort:"featured",level:"",model:"",budget:"",live:false});
+let F=blankF();
+const resetF=o=>{F=Object.assign(blankF(),o||{})};
+let didYouMean="";
 
-function all(){return P.concat(subs.filter(s=>s.approved))}
-function avg(id){const r=reviews[id]||[];return r.length?r.reduce((a,b)=>a+b.stars,0)/r.length:0}
-function stars(n){const f=Math.round(n);return "★".repeat(f)+"☆".repeat(5-f)}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const inCat=(p,c)=>p.cat===c||(p.also||[]).includes(c);
+const isDead=p=>(STATUS[p.id]||{}).status==="dead";
+const all=()=>P.filter(p=>!isDead(p)).concat(subs.filter(s=>s.approved));
+const byId=id=>all().find(p=>String(p.id)===String(id));
+const safeUrl=u=>/^https?:\/\//i.test(u)?u:"#";
+const affOf=p=>AFF_INLINE[p.name]||AFF[p.name]||"";
+const link=p=>safeUrl(affOf(p)||p.url);
+const isAff=p=>!!affOf(p);
+const isPartner=p=>PARTNERS.includes(p.name);
+const isPick=p=>PICKS.includes(p.name);
+const rv=id=>reviews[id]||[];
+const avg=id=>{const r=rv(id);return r.length?r.reduce((a,b)=>a+b.stars,0)/r.length:0};
+const stars=n=>{const f=Math.round(n);return "★".repeat(f)+"☆".repeat(5-f)};
+function priceLabel(p){
+  if(p.model==="Open source / free")return "Free / open source";
+  if(p.model==="Contact sales")return "Contact vendor for pricing";
+  if(p.model==="Pay-as-you-go")return p.free?"Free credits · pay as you go":"Pay as you go";
+  if(p.model==="Free trial")return "Free trial · paid plans";
+  if(p.free&&p.from)return `Free plan · paid from ~$${p.from}/mo`;
+  if(p.free)return "Free plan · paid upgrades";
+  if(p.from)return `From ~$${p.from}/mo`;
+  return "Paid plans";
+}
+function hue(s){let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h}
+function ini(n){const w=n.replace(/[^A-Za-z0-9 ]/g," ").trim().split(/\s+/);return (w.length>1?w[0][0]+w[1][0]:w[0].slice(0,2)).toUpperCase()}
+function tile(p,size){
+  const h=hue(p.name), bg=`linear-gradient(135deg,hsl(${h},68%,52%),hsl(${(h+45)%360},70%,40%))`;
+  const logo=p.domain?`<img alt="${esc(p.name)} logo" loading="lazy" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(p.domain)}&sz=128" onload="if(this.naturalWidth<33)this.remove()" onerror="this.remove()">`:"";
+  return `<div class="tile ${size}" style="background:${bg}" onclick="nav('/p/${p.id}')"><span style="position:absolute">${esc(ini(p.name))}</span>${logo}</div>`;
+}
+function ratingHTML(p){const n=rv(p.id).length,a=avg(p.id);return `<div class="row"><span class="stars">${stars(a)}</span><span class="mute">${n?a.toFixed(1)+" ("+n+")":"No reviews yet"}</span></div>`}
+function badges(p){return (isPick(p)?'<span class="tag pick">Editor\'s pick</span>':'')+(isPartner(p)?'<span class="tag part">Partner</span>':'')+(p.free?'<span class="tag free">Free plan</span>':'')}
+function track(id,where){const c=L("clicks",{});const k=String(id);c[k]=c[k]||{subscribe:0,website:0};c[k][where]=(c[k][where]||0)+1;S("clicks",c)}
+const subBtn=(p,cls)=>`<a class="btn ${cls||''}" href="${esc(link(p))}" target="_blank" rel="noopener sponsored" onclick="track('${p.id}','subscribe')">Subscribe ↗</a>`;
+function fresh(p){
+  const s=STATUS[p.id];
+  if(!s||!s.checked)return '<span class="mute">Link not yet automatically checked</span>';
+  const d=s.checked.slice(0,10);
+  if(s.status==="ok")return `<span class="okc">✓ Link working</span> <span class="mute">(checked ${d})</span>`;
+  if(s.status==="blocked")return `<span class="okc">✓ Site online</span> <span class="mute">(blocks automated checks; ${d})</span>`;
+  if(s.status==="failing")return `<span class="warn">⚠ Recently unreachable</span> <span class="mute">(${d})</span>`;
+  return '<span class="mute">Link status unknown</span>';
+}
 
-function show(v){
-  document.querySelectorAll(".view").forEach(e=>e.classList.remove("on"));
-  document.getElementById(v).classList.add("on");
-  document.getElementById("hero").style.display=(v==="home")?"block":"none";
-  if(v==="compare")renderCmp(); if(v==="sell")renderSubs(); window.scrollTo(0,0);
+// ---------- typo-tolerant, meaning-based search ----------
+const STOP=new Set("a an the i me my we our you your to for of and or in on with is are be it that this what which want need looking find something some tool tools ai app apps software can could would should help helps please make get do does how using use like good best top im am if so just really very much".split(" "));
+const SYN={pic:"image",pics:"image",picture:"image",pictures:"image",photo:"image",photos:"image",draw:"image",art:"image",artwork:"image",illustration:"image",poster:"image",movie:"video",movies:"video",film:"video",clip:"video",clips:"video",reel:"video",reels:"video",tiktok:"video",youtube:"video",talk:"voice",speech:"voice",speak:"voice",audio:"voice",narrate:"voiceover",song:"music",songs:"music",sing:"music",transcribe:"transcription",transcript:"transcription",notes:"notes",meetings:"meeting",zoom:"meeting",emails:"email",essay:"write",essays:"write",blog:"write",writing:"write",writer:"write",text:"write",translation:"translate",translator:"translate",language:"translate",languages:"translate",lawyer:"legal",law:"legal",contracts:"contract",negotiation:"negotiate",doctor:"medical",medicine:"medical",health:"medical",healthcare:"medical",symptoms:"symptom",patient:"medical",websites:"website",site:"website",webpage:"website",shop:"store",ecommerce:"store",coding:"code",programming:"code",program:"code",developer:"code",developers:"code",papers:"research",paper:"research",student:"study",school:"study",homework:"study",learn:"learn",learning:"learn",teach:"learn",tutor:"tutoring",slides:"presentation",powerpoint:"presentation",deck:"presentation",excel:"spreadsheet",analysis:"analyze",automation:"automate",workflow:"automate",workflows:"automate",bot:"chatbot",customers:"customer",tasks:"task",todo:"task",influencer:"influencer",ugc:"ugc",ads:"ads",advert:"ads",adverts:"ads",advertising:"ads",instagram:"social",facebook:"social",linkedin:"social",twitter:"social",x:"social",animate:"animate",animation:"animate",cartoon:"animate",ui:"design",ux:"design",wireframe:"wireframes",mockup:"mockups",resume:"write",cv:"write",lyrics:"music",podcasts:"podcast",dub:"dubbing",subtitles:"captions",subtitle:"captions"};
+let VOC=new Map();
+function buildVocab(){
+  VOC=new Map();const add=w=>{if(w.length>=3)VOC.set(w,(VOC.get(w)||0)+1)};
+  for(const p of P){
+    const t=(p.name+" "+p.cat+" "+p.uses+" "+p.what+" "+p.best).toLowerCase().replace(/[^a-z0-9 ]/g," ");
+    t.split(/\s+/).forEach(add);add(p.name.toLowerCase().replace(/[^a-z0-9]/g,""));
+  }
+  Object.keys(SYN).forEach(add);Object.values(SYN).forEach(add);STOP.forEach(add);"beginner beginners advanced expert developer experienced technical free cheap budget easy simple newbie".split(" ").forEach(add);
 }
-function renderCats(){
-  document.getElementById("cats").innerHTML=CATS.map(c=>`<span class="chip ${c===cat?'on':''}" onclick="cat='${c}';renderCats();render()">${c}</span>`).join("");
-  document.getElementById("s_cat").innerHTML=CATS.slice(1).map(c=>`<option>${c}</option>`).join("");
+function lev(a,b){ // optimal string alignment distance (handles swapped letters)
+  const m=a.length,n=b.length;if(!m)return n;if(!n)return m;
+  const d=[];for(let i=0;i<=m;i++){d[i]=[i]}for(let j=0;j<=n;j++)d[0][j]=j;
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){
+    const c=a[i-1]===b[j-1]?0:1;
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);
+  }
+  return d[m][n];
 }
-function render(){
-  const q=document.getElementById("q").value.toLowerCase(), pf=document.getElementById("price").value, so=document.getElementById("sort").value;
-  let list=all().filter(p=>(cat==="All"||p.cat===cat)&&(!q||(p.name+p.desc+p.cat).toLowerCase().includes(q))&&(!pf||(pf==="free"?p.free:!p.free)));
-  list.sort((a,b)=>so==="name"?a.name.localeCompare(b.name):avg(b.id)-avg(a.id)||a.name.localeCompare(b.name));
-  document.getElementById("count").textContent=list.length+" products";
-  document.getElementById("grid").innerHTML=list.map(p=>{const a=avg(p.id),n=(reviews[p.id]||[]).length;return `
-  <div class="card">
-    <div class="row"><span class="tag">${esc(p.cat)}</span>${p.free?'<span class="tag free">Free plan</span>':''}</div>
-    <h3 onclick="detail('${p.id}')">${esc(p.name)}</h3>
-    <div class="mute">${esc(p.desc)}</div>
-    <div class="mute">${esc(p.price)}</div>
-    <div class="row"><span class="stars">${stars(a)}</span><span class="mute">${n?a.toFixed(1)+" ("+n+")":"No reviews yet"}</span></div>
-    <div class="row"><button class="btn" onclick="detail('${p.id}')">Details</button>
-    <label class="mute"><input type="checkbox" ${cmp.includes(String(p.id))?'checked':''} onchange="toggleCmp('${p.id}',this.checked)"> Compare</label></div>
-  </div>`}).join("")||'<p class="mute">No matches. Try another search.</p>';
+function fixToken(w){
+  if(w.length<4||/\d/.test(w)||VOC.has(w)||SYN[w]||STOP.has(w))return w;
+  const max=w.length<=8?1:2;let best=null,bd=99,bf=0;
+  for(const [v,f] of VOC){
+    if(Math.abs(v.length-w.length)>max)continue;
+    const d=lev(w,v);if(d<bd||(d===bd&&f>bf)){bd=d;best=v;bf=f}
+  }
+  return bd<=max?best:w;
 }
-function byId(id){return all().find(p=>String(p.id)===String(id))}
-function toggleCmp(id,on){id=String(id);if(on){if(cmp.length>=4){alert("You can compare up to 4 products.");render();return}cmp.push(id)}else cmp=cmp.filter(x=>x!==id);bar()}
-function clearCmp(){cmp=[];bar();render()}
-function bar(){const b=document.getElementById("bar");b.classList.toggle("on",cmp.length>0);document.getElementById("barTxt").textContent=cmp.length+" selected to compare"}
-function renderCmp(){
-  const items=cmp.map(byId).filter(Boolean);
-  if(items.length<2){document.getElementById("cmpTable").innerHTML='<div class="panel">Select at least 2 products on the Explore page.</div>';return}
-  const rows=[["Category",p=>p.cat],["What it does",p=>p.desc],["Pricing",p=>p.price],["Free plan",p=>p.free?"Yes":"No"],["API available",p=>p.api?"Yes":"Not listed"],["Strengths",p=>p.pros||"—"],["Limitations",p=>p.cons||"—"],["Rating",p=>avg(p.id)?avg(p.id).toFixed(1)+" / 5":"No reviews"],["Link",p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener">Visit site</a>`]];
-  document.getElementById("cmpTable").innerHTML="<table><tr><th></th>"+items.map(p=>`<th>${esc(p.name)}</th>`).join("")+"</tr>"+
-   rows.map(r=>`<tr><th>${r[0]}</th>`+items.map(p=>`<td>${r[0]==="Link"?r[1](p):esc(r[1](p))}</td>`).join("")+"</tr>").join("")+"</table>";
+function tokens(q){return (q||"").toLowerCase().replace(/[^a-z0-9+#. ]/g," ").split(/\s+/).filter(w=>w&&!STOP.has(w)).map(w=>w.replace(/\.$/,""))}
+function stem(w){return w.length>4?w.replace(/(ing|ers|er|es|s|ed)$/,""):w}
+function pre(w){return w.length>=7?w.slice(0,6):w}
+function parseIntent(q){
+  const t=(q||"").toLowerCase(),it={};
+  if(/\b(beginner|beginners|easy|simple|no experience|never used|non.?technical|newbie|first time|total beginner)\b/.test(t))it.level="Beginner";
+  if(/\b(advanced|expert|developer|developers|programmer|experienced|technical)\b/.test(t))it.level="Advanced";
+  if(/\b(free|no cost|cheap|budget|zero cost|without paying)\b/.test(t))it.free=true;
+  return it;
 }
-function detail(id){
-  const p=byId(id), r=reviews[p.id]||[];
-  document.getElementById("detail").innerHTML=`
-  <button class="btn alt" onclick="show('home')">← Back</button><br><br>
-  <div class="panel"><div class="row"><span class="tag">${esc(p.cat)}</span>${p.free?'<span class="tag free">Free plan</span>':''}</div>
-  <h2>${esc(p.name)}</h2><p>${esc(p.desc)}</p>
-  <p><b>Pricing:</b> ${esc(p.price)}<br><b>API:</b> ${p.api?"Yes":"Not listed"}</p>
-  <p><b>Strengths:</b> ${esc(p.pros||"—")}<br><b>Limitations:</b> ${esc(p.cons||"—")}</p>
-  <a class="btn" style="text-decoration:none;display:inline-block" href="${esc(p.url)}" target="_blank" rel="noopener" onclick="track('${p.id}')">Visit ${esc(p.name)} →</a></div>
-  <div class="panel"><h3>Reviews (${r.length})</h3>
-   ${r.map(x=>`<p><span class="stars">${stars(x.stars)}</span> <b>${esc(x.who)}</b><br>${esc(x.text)}</p>`).join("")||'<p class="mute">No reviews yet. Be the first.</p>'}
-   <hr><label>Your name</label><input type="text" id="r_who">
-   <label>Rating</label><select id="r_st"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select><br><br>
-   <label>Your review</label><textarea id="r_tx" rows="3"></textarea>
-   <button class="btn" onclick="addReview('${p.id}')">Post review</button></div>`;
-  show("detail");
+function prep(q){
+  const raw=tokens(q), fixed=raw.map(fixToken);
+  const changed=raw.map((w,i)=>w!==fixed[i]?[w,fixed[i]]:null).filter(Boolean);
+  return {toks:fixed,changed,q};
+}
+function score(p,pq){
+  const toks=pq.toks; if(!toks.length)return 0;
+  const name=p.name.toLowerCase(), compact=name.replace(/[^a-z0-9]/g,""), uses=(p.uses||"").toLowerCase(), what=((p.what||"")+" "+(p.best||"")).toLowerCase(), cat=p.cat.toLowerCase()+" "+(p.also||[]).join(" ").toLowerCase();
+  let sc=0;
+  for(const raw of toks){
+    const w=SYN[raw]||raw, ws=stem(w), rs=stem(raw);
+    if(raw.length>=3){ if(compact===raw||(raw.length>=6&&compact.startsWith(raw)))sc+=12; else if(name.split(/[^a-z0-9]+/).includes(raw))sc+=3; }
+    for(const x of new Set([w,ws,rs,pre(w),pre(raw)])){ if(x.length<3)continue;
+      if(uses.includes(x))sc+=5; if(cat.includes(x))sc+=4; if(what.includes(x))sc+=2; }
+  }
+  for(let i=0;i<toks.length-1;i++){const bg=toks[i]+" "+toks[i+1];if(uses.includes(bg))sc+=5;}
+  const it=parseIntent(pq.q);
+  if(sc>0){ if(it.level&&p.level===it.level)sc+=3; if(it.level==="Beginner"&&p.level==="Advanced")sc-=4; if(it.free&&p.free)sc+=3; if(it.free&&!p.free)sc-=3; }
+  return sc;
+}
+function smartSearch(q,list){
+  const pq=prep(q);didYouMean=pq.changed.length?pq.changed.map(c=>c[1]).join(" "):"";
+  return list.map(p=>({p,s:score(p,pq)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).map(x=>x.p);
+}
+
+// ---------- cards ----------
+function card(p){
+  return `<div class="card">
+    <span class="heart ${saved.includes(p.id)?'on':''}" title="Save" onclick="toggleSave('${p.id}')">${saved.includes(p.id)?'♥':'♡'}</span>
+    ${tile(p,'s')}
+    <div>${badges(p)}</div>
+    <h3 onclick="nav('/p/${p.id}')">${esc(p.name)}</h3>
+    <div class="mute">${esc(p.cat)} · ${esc(p.level)}</div>
+    <div class="clamp">${esc(p.what||p.desc)}</div>
+    ${ratingHTML(p)}
+    <div class="price">${esc(priceLabel(p))}</div>
+    <div class="row">${subBtn(p)}<button class="btn alt" onclick="addStack('${p.id}')">+ Stack</button></div>
+    <label class="mute"><input type="checkbox" ${cmp.includes(p.id)?'checked':''} onchange="toggleCmp('${p.id}',this.checked)"> Compare</label>
+  </div>`;
+}
+const hrow=(title,list,more)=>list.length?`<div class="sec"><h2>${title}${more?`<small><a onclick="${more}">See all</a></small>`:''}</h2><div class="hscroll">${list.map(card).join("")}</div></div>`:"";
+
+// ---------- actions ----------
+function toggleSave(id){saved=saved.includes(id)?saved.filter(x=>x!==id):saved.concat(id);S("saved",saved);counts();route()}
+function addStack(id){if(!stack.includes(id)){stack.push(id);S("stack",stack)}counts();toast("Added to My stack")}
+function rmStack(id){stack=stack.filter(x=>x!==id);S("stack",stack);counts();route()}
+function toggleCmp(id,on){if(on){if(cmp.length>=4){alert("You can compare up to 4 products.");route();return}if(!cmp.includes(id))cmp.push(id)}else cmp=cmp.filter(x=>x!==id);cbar()}
+function clearCmp(){cmp=[];cbar();route()}
+function cbar(){const b=document.getElementById("cbar");b.classList.toggle("on",cmp.length>0);document.getElementById("cbTxt").textContent=cmp.length+" selected to compare"}
+function counts(){document.getElementById("nSaved").textContent=saved.length;document.getElementById("nStack").textContent=stack.length}
+function toast(m){const t=document.createElement("div");t.textContent=m;t.style.cssText="position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#0f1b2d;color:#fff;padding:10px 18px;border-radius:8px;z-index:50;font-size:14px";document.body.appendChild(t);setTimeout(()=>t.remove(),1600)}
+function nav(p){if(location.hash==="#"+p)route();else location.hash="#"+p}
+function doSearch(){resetF({cat:document.getElementById("hc").value,q:document.getElementById("hq").value.trim()});nav("/browse")}
+function goCat(c){resetF({cat:c});document.getElementById("hq").value="";nav("/browse")}
+function goQ(q,extra){resetF(Object.assign({q},extra||{}));document.getElementById("hq").value=q;nav("/browse")}
+function setF(k,v){F[k]=v;route()}
+function useTag(el){goQ(el.dataset.q)}
+
+// ---------- views ----------
+function catCount(c){return all().filter(p=>inCat(p,c)).length}
+function vHome(){
+  const free=all().filter(p=>p.free).slice(0,14);
+  return `<div class="banner"><h1>Every AI product. One marketplace.</h1><p>${all().length} AI tools in ${CATS.length} categories. Describe what you want to do and we'll find the right one.</p>
+    <p style="margin-top:12px">Try: ${["edit my podcast","translate a contract","build a website for my bakery","answer customer questions","turn a long video into shorts"].map(x=>`<span class="chipx" data-q="${esc(x)}" onclick="useTag(this)">${esc(x)}</span>`).join("")}</p></div>
+  <div class="sec"><h2>What do you want to do? <small><a onclick="nav('/builder')">Build a whole AI stack →</a></small></h2>
+    <div class="tasks">${TASKS.map(t=>`<div class="task" data-q="${esc(t[2])}" onclick="useTag(this)"><i>${t[0]}</i>${esc(t[1])}</div>`).join("")}</div></div>
+  <div class="sec"><h2>Browse by category</h2><div class="tiles">${CATS.map(c=>`<div class="ctile" onclick="goCat('${esc(c[0])}')"><i>${c[1]}</i>${esc(c[0])}<small>${catCount(c[0])} tools</small></div>`).join("")}</div></div>
+  ${hrow("Editor's picks",PICKS.map(n=>all().find(p=>p.name===n)).filter(Boolean))}
+  ${hrow("Recently viewed",recent.map(byId).filter(Boolean).slice(0,10))}
+  ${hrow("Free to start",free,"resetF({price:'free'});nav('/browse')")}
+  ${hrow("Create video & animate images",all().filter(p=>inCat(p,"Video")||inCat(p,"Image Animation")).slice(0,14),"goCat('Video')")}
+  ${hrow("UGC ads & AI influencers",all().filter(p=>inCat(p,"UGC & AI Influencers")).slice(0,14),"goCat('UGC & AI Influencers')")}
+  ${hrow("Build with AI",all().filter(p=>p.cat==="Coding").slice(0,14),"goCat('Coding')")}`;
+}
+function filtered(){
+  let base=all().filter(p=>(F.cat==="All"||inCat(p,F.cat))&&(!F.price||(F.price==="free"?p.free:!p.free))&&(!F.api||p.api)&&(!F.rating||avg(p.id)>=F.rating)&&(!F.level||p.level===F.level)&&(!F.model||p.model===F.model)&&(!F.budget||(F.budget==="0"?p.free:(p.free||(p.from!=null&&p.from<=+F.budget))))&&(!F.live||["ok","blocked"].includes((STATUS[p.id]||{}).status)));
+  let l=F.q?smartSearch(F.q,base):(didYouMean="",base.slice());
+  if(F.sort==="name")l.sort((a,b)=>a.name.localeCompare(b.name));
+  else if(F.sort==="rating")l.sort((a,b)=>avg(b.id)-avg(a.id)||a.name.localeCompare(b.name));
+  else if(F.sort==="low")l.sort((a,b)=>(a.from??(a.free?0:999))-(b.from??(b.free?0:999)));
+  else if(!F.q)l.sort((a,b)=>(isPick(b)-isPick(a))||(isPartner(b)-isPartner(a))||a.name.localeCompare(b.name));
+  return l;
+}
+function radio(name,key,opts){return opts.map(o=>`<label><input type="radio" name="${name}" ${String(F[key])===String(o[0])?"checked":""} onchange="setF('${key}',${typeof o[0]==='number'?o[0]:`'${o[0]}'`})"> ${o[1]}</label>`).join("")}
+function vBrowse(){
+  const l=filtered(), cats=[["All","All categories",all().length]].concat(CATS.map(c=>[c[0],c[0],catCount(c[0])]));
+  const it=parseIntent(F.q);
+  return `<div class="browse">
+   <div class="side">
+     <div class="fl" onclick="resetF({q:F.q});route()"><b>↺ Reset filters</b></div>
+     <h4>Category</h4>${cats.map(c=>`<div class="fl ${F.cat===c[0]?'on':''}" onclick="setF('cat','${esc(c[0])}')">${esc(c[1])}<span>${c[2]}</span></div>`).join("")}
+     <h4>Skill level</h4>${radio("lv","level",[["","Any"],["Beginner","Beginner-friendly"],["Intermediate","Some experience"],["Advanced","Developers / experts"]])}
+     <h4>Pricing model</h4>${radio("pm","model",[["","Any"],["Freemium","Free plan + paid upgrades"],["Free trial","Free trial"],["Open source / free","Free / open source"],["Pay-as-you-go","Pay as you go"],["Paid","Paid only"],["Contact sales","Contact for pricing"]])}
+     <h4>Budget</h4>
+     <select class="s" onchange="setF('budget',this.value)"><option value="" ${F.budget===""?"selected":""}>Any</option><option value="0" ${F.budget==="0"?"selected":""}>Free plan available</option><option value="10" ${F.budget==="10"?"selected":""}>Up to ~$10/mo</option><option value="20" ${F.budget==="20"?"selected":""}>Up to ~$20/mo</option></select>
+     <div class="mute" style="margin-top:4px">Budget uses listed "from" prices only.</div>
+     <h4>Customer rating</h4>${radio("rt","rating",[[0,"Any"],[4,'<span class="stars">★★★★</span> &amp; up'],[3,'<span class="stars">★★★</span> &amp; up']])}
+     <h4>More</h4>
+     <label><input type="checkbox" ${F.api?"checked":""} onchange="setF('api',this.checked)"> Has an API</label>
+     <label><input type="checkbox" ${F.live?"checked":""} onchange="setF('live',this.checked)"> Link verified working</label>
+   </div>
+   <div>
+     ${didYouMean?`<div class="fix">Showing results for <b>${esc(didYouMean)}</b> (we corrected a possible typo).</div>`:""}
+     <div class="top-controls"><div><b>${l.length}</b> results${F.q?` for "<b>${esc(F.q)}</b>"`:""}${F.cat!=="All"?` in <b>${esc(F.cat)}</b>`:""}${it.level?` · for ${it.level.toLowerCase()}s`:""}${it.free?" · free options first":""}</div>
+       <div>Sort by <select class="s" onchange="setF('sort',this.value)">
+        <option value="featured" ${F.sort==="featured"?"selected":""}>${F.q?"Best match":"Featured"}</option>
+        <option value="rating" ${F.sort==="rating"?"selected":""}>Customer rating</option>
+        <option value="low" ${F.sort==="low"?"selected":""}>Price: low to high</option>
+        <option value="name" ${F.sort==="name"?"selected":""}>Name A–Z</option></select></div></div>
+     <div class="grid">${l.map(card).join("")||'<div class="panel">No products match. Try different words or remove a filter. Not listed? <a onclick="nav(\'/suggest\')">Suggest a tool</a>.</div>'}</div>
+   </div></div>`;
+}
+function ext(p){
+  const q=encodeURIComponent(p.name);
+  return `<a href="https://www.google.com/search?q=${q}+reviews" target="_blank" rel="noopener">Google</a> · <a href="https://www.g2.com/search?query=${q}" target="_blank" rel="noopener">G2</a> · <a href="https://www.trustpilot.com/search?query=${q}" target="_blank" rel="noopener">Trustpilot</a> · <a href="https://www.producthunt.com/search?q=${q}" target="_blank" rel="noopener">Product Hunt</a>`;
+}
+function vProduct(id){
+  const p=byId(id); if(!p)return '<div class="panel">Product not found. <a onclick="nav(\'/\')">Go home</a></div>';
+  recent=[p.id].concat(recent.filter(x=>x!==p.id)).slice(0,12);S("recent",recent);
+  const r=rv(p.id), n=r.length, a=avg(p.id);
+  const dist=[5,4,3,2,1].map(s=>({s,c:r.filter(x=>x.stars===s).length}));
+  const also=all().filter(x=>inCat(x,p.cat)&&x.id!==p.id).slice(0,12);
+  const q=encodeURIComponent(p.name);
+  return `<div class="crumb"><a onclick="nav('/')">Home</a> › <a onclick="goCat('${esc(p.cat)}')">${esc(p.cat)}</a> › ${esc(p.name)}</div>
+  <div class="panel pd">
+    <div>${tile(p,'l')}</div>
+    <div>
+      <div>${badges(p)}</div>
+      <h1 style="margin:6px 0">${esc(p.name)}</h1>
+      <div class="mute">${esc(p.domain||"")} · ${fresh(p)}</div>
+      ${ratingHTML(p)}
+      <hr style="border:0;border-top:1px solid var(--line);margin:12px 0">
+      <div class="price" style="font-size:20px">${esc(priceLabel(p))}</div>
+      <p style="font-size:16px"><b>What is it?</b> ${esc(p.what||p.desc)}</p>
+      <p><b>Best for:</b> ${esc(p.best||"—")}</p>
+      <p><span class="tag">${esc(p.level)}</span><span class="tag">${esc(p.model)}</span>${p.api?'<span class="tag">Has API</span>':""}${(p.also||[]).map(c=>`<span class="tag">${esc(c)}</span>`).join("")}</p>
+      ${p.uses?`<b>Things you can do with it</b><div style="margin:6px 0 10px">${p.uses.split(",").map(u=>`<span class="tag" style="cursor:pointer" data-q="${esc(u.trim())}" onclick="useTag(this)">${esc(u.trim())}</span>`).join("")}</div>`:""}
+      <b>See what people make with it</b>
+      <div style="margin:6px 0 10px"><a href="https://www.google.com/search?tbm=isch&q=${q}+examples" target="_blank" rel="noopener">Example images</a> · <a href="https://www.youtube.com/results?search_query=${q}+tutorial" target="_blank" rel="noopener">Video tutorials</a></div>
+      <b>At a glance</b>
+      <ul><li><b>Skill level:</b> ${p.level==="Beginner"?"Beginner-friendly":p.level==="Intermediate"?"Easier with some experience":"Best for developers / experienced users"}</li>
+      ${p.pros?`<li><b>Strengths:</b> ${esc(p.pros)}</li>`:""}${p.cons?`<li><b>Limitations:</b> ${esc(p.cons)}</li>`:""}<li><b>API:</b> ${p.api?"Available":"Not listed"}</li><li><b>Listing reviewed:</b> ${REVIEWED}</li></ul>
+      ${p.cat==="Healthcare"?'<div class="note">Health tools are not a substitute for professional medical advice.</div>':""}${p.cat==="Legal"?'<div class="note">Legal tools are not a substitute for a licensed lawyer.</div>':""}
+    </div>
+    <div class="buybox">
+      <div class="price" style="font-size:18px">${esc(priceLabel(p))}</div>
+      <p class="mute">You subscribe on the vendor's website. Prices and plans change; confirm there.</p>
+      <a class="btn gold block" href="${esc(link(p))}" target="_blank" rel="noopener sponsored" onclick="track('${p.id}','subscribe')">Subscribe ↗</a>
+      <button class="btn block" onclick="addStack('${p.id}')">Add to My stack</button>
+      <button class="btn alt block" onclick="toggleSave('${p.id}')">${saved.includes(p.id)?"♥ Saved":"♡ Save for later"}</button>
+      <label class="mute"><input type="checkbox" ${cmp.includes(p.id)?'checked':''} onchange="toggleCmp('${p.id}',this.checked)"> Add to compare</label>
+      <p class="mute"><a href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener" onclick="track('${p.id}','website')">Visit website</a></p>
+      ${isAff(p)?'<p class="mute">Affiliate link: we may earn a commission at no extra cost to you.</p>':''}
+    </div>
+  </div>
+  <div class="panel"><h2 style="margin-top:0">Customer reviews</h2>
+    <div class="pd2">
+      <div>
+        <div style="font-size:30px;font-weight:700">${n?a.toFixed(1):"–"} <span class="stars" style="font-size:20px">${stars(a)}</span></div>
+        <div class="mute">${n} review${n===1?"":"s"}</div>
+        ${dist.map(d=>`<div class="hist"><span>${d.s} star</span><div class="hb"><i style="width:${n?d.c/n*100:0}%"></i></div><span>${d.c}</span></div>`).join("")}
+        <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+        <div style="margin-bottom:6px"><b>Write a review</b></div>
+        <label class="l">Your name</label><input type="text" id="r_who">
+        <label class="l">Rating</label><select class="f" id="r_st"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+        <label class="l">Your review</label><textarea id="r_tx" rows="3"></textarea>
+        <button class="btn" onclick="addReview('${p.id}')">Post review</button>
+        <p class="mute">Only genuine experience, please. Prototype: reviews are saved in this browser only.</p>
+      </div>
+      <div>${r.map(x=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>${esc(x.who)}</b> <span class="stars">${stars(x.stars)}</span><p style="margin:4px 0">${esc(x.text)}</p></div>`).join("")||'<p class="mute">No reviews on AI Market yet.</p>'}
+        <p style="margin-top:14px"><b>Read independent reviews elsewhere:</b> ${ext(p)}</p></div>
+    </div></div>
+  ${hrow("Customers also viewed",also)}
+  ${hrow("Recently viewed",recent.filter(x=>x!==p.id).map(byId).filter(Boolean).slice(0,10))}`;
 }
 function addReview(id){
   const who=document.getElementById("r_who").value.trim()||"Anonymous", text=document.getElementById("r_tx").value.trim();
   if(!text){alert("Please write a short review.");return}
-  (reviews[id]=reviews[id]||[]).push({who,text,stars:+document.getElementById("r_st").value});S("reviews",reviews);detail(id);render();
+  (reviews[id]=reviews[id]||[]).push({who,text,stars:+document.getElementById("r_st").value});S("reviews",reviews);route();
 }
-function track(id){const c=L("clicks",{});c[id]=(c[id]||0)+1;S("clicks",c)}
+function vStack(){
+  const items=stack.map(byId).filter(Boolean);
+  const total=items.reduce((s,p)=>s+(p.from||0),0), unknown=items.filter(p=>!p.from).length;
+  return `<div class="panel"><h2 style="margin-top:0">My AI stack</h2>
+   <div class="note">Your stack is a shopping list. Each product is subscribed to on its vendor's website with the Subscribe button. (Paying inside this site needs vendor agreements and a payment processor, planned for a later phase.)</div>
+   ${items.map(p=>`<div class="stackrow">${tile(p,'m')}<div><h3 style="margin:0;cursor:pointer" onclick="nav('/p/${p.id}')">${esc(p.name)}</h3><div class="mute">${esc(p.cat)}</div><div class="price">${esc(priceLabel(p))}</div></div><div class="row">${subBtn(p)}<button class="btn alt" onclick="rmStack('${p.id}')">Remove</button></div></div>`).join("")||'<p class="mute">Your stack is empty. Add products with the "+ Stack" button, or let the <a onclick="nav(\'/builder\')">Stack builder</a> suggest a set.</p>'}
+   ${items.length?`<p style="font-size:17px;margin-top:16px"><b>Estimated paid plans:</b> ~$${total}/mo${unknown?` <span class="mute">(+ ${unknown} product${unknown>1?"s":""} with no listed price)</span>`:""}</p><p class="mute">Estimate uses only the "from" prices shown and may differ from vendor pricing.</p>`:""}</div>`;
+}
+function vSaved(){const l=saved.map(byId).filter(Boolean);return `<div class="panel"><h2 style="margin-top:0">Saved for later</h2>${l.length?`<div class="grid">${l.map(card).join("")}</div>`:'<p class="mute">Nothing saved yet. Tap the ♡ on any product.</p>'}</div>`}
+function vCompare(){
+  const items=cmp.map(byId).filter(Boolean);
+  if(items.length<2)return '<div class="panel"><h2 style="margin-top:0">Compare products</h2>Tick "Compare" on at least 2 products, then come back here.</div>';
+  const rows=[["",p=>tile(p,'m')],["Category",p=>esc(p.cat)],["What it is",p=>esc(p.what||p.desc)],["Best for",p=>esc(p.best||"—")],["Skill level",p=>esc(p.level)],["Pricing model",p=>esc(p.model)],["Pricing",p=>esc(priceLabel(p))],["Free plan",p=>p.free?"Yes":"No"],["API",p=>p.api?"Yes":"Not listed"],["Strengths",p=>esc(p.pros||"—")],["Limitations",p=>esc(p.cons||"—")],["Rating on AI Market",p=>avg(p.id)?avg(p.id).toFixed(1)+" / 5 ("+rv(p.id).length+")":"No reviews yet"],["Link status",p=>fresh(p)],["",p=>subBtn(p)]];
+  return `<h2>Compare products</h2><p class="mute">Every product is shown against the same criteria. Scores from independent hands-on testing are not available yet.</p><table>${"<tr><th></th>"+items.map(p=>`<th>${esc(p.name)}</th>`).join("")+"</tr>"}${rows.map(r=>`<tr><th>${r[0]}</th>`+items.map(p=>`<td>${r[1](p)}</td>`).join("")+"</tr>").join("")}</table>`;
+}
+// ---------- stack builder ----------
+let B={needs:[],level:"",budget:"",biz:""};
+function vBuilder(){
+  const res=B.needs.length?buildStack():"";
+  return `<div class="panel"><h2 style="margin-top:0">🧩 Stack builder</h2>
+   <p>Tell us what you do and what you need, and we'll recommend a combination of tools from our catalogue.</p>
+   <label class="l">What do you do? (optional, e.g. "I run a bakery" or "I'm a student")</label>
+   <input type="text" id="b_biz" value="${esc(B.biz)}" onchange="B.biz=this.value">
+   <div class="mute" style="margin-bottom:6px">Quick start:</div>
+   <div>${Object.keys(PRESETS).map(k=>`<span class="chipx" style="background:#eeecff;color:var(--brand)" onclick="B.needs=PRESETS['${k}'].slice();route()">${k}</span>`).join("")}</div>
+   <p style="margin:14px 0 4px"><b>What do you need help with?</b> (pick any)</p>
+   <div>${TASKS.map((t,i)=>`<span class="bneed ${B.needs.includes(i)?'on':''}" onclick="toggleNeed(${i})">${t[0]} ${esc(t[1])}</span>`).join("")}</div>
+   <div class="row" style="margin-top:12px">
+     <div><label class="l">Your experience with AI</label><br><select class="s" onchange="B.level=this.value;route()"><option value="" ${B.level===""?"selected":""}>Any</option><option value="Beginner" ${B.level==="Beginner"?"selected":""}>Beginner</option><option value="Intermediate" ${B.level==="Intermediate"?"selected":""}>Some experience</option><option value="Advanced" ${B.level==="Advanced"?"selected":""}>Advanced / developer</option></select></div>
+     <div><label class="l">Budget per tool</label><br><select class="s" onchange="B.budget=this.value;route()"><option value="" ${B.budget===""?"selected":""}>Any</option><option value="0" ${B.budget==="0"?"selected":""}>Free plan only</option><option value="20" ${B.budget==="20"?"selected":""}>Up to ~$20/mo</option></select></div>
+   </div></div>${res}`;
+}
+function toggleNeed(i){B.needs=B.needs.includes(i)?B.needs.filter(x=>x!==i):B.needs.concat(i);route()}
+function pickFor(q,n){
+  let base=all();
+  if(B.level){const lv=base.filter(p=>B.level==="Beginner"?p.level==="Beginner":B.level==="Intermediate"?p.level!=="Advanced":true);if(lv.length)base=lv}
+  if(B.budget==="0")base=base.filter(p=>p.free);else if(B.budget==="20")base=base.filter(p=>p.free||(p.from!=null&&p.from<=20));
+  let l=smartSearch(q+(B.level==="Beginner"?" beginner":"")+(B.budget==="0"?" free":""),base);
+  if(B.biz){const bp=prep(B.biz);l=l.map(p=>({p,s:score(p,prep(q))+score(p,bp)*0.3})).sort((a,b)=>b.s-a.s).map(x=>x.p)}
+  return l.slice(0,n);
+}
+let lastRec=[];
+function buildStack(){
+  lastRec=[];const used=new Set();let est=0,html="";
+  for(const i of B.needs){
+    const t=TASKS[i];let c=pickFor(t[2],4).filter(p=>!used.has(p.id));if(!c.length)c=pickFor(t[2],1);
+    const top=c[0];if(!top)continue;used.add(top.id);lastRec.push(top.id);est+=top.from||0;
+    html+=`<div class="sec"><h2>${t[0]} ${esc(t[1])}</h2>
+      <div class="row" style="align-items:stretch"><div style="flex:1;min-width:260px;border:2px solid var(--brand);border-radius:12px;padding:12px"><span class="tag pick">Recommended</span>
+      <div class="row" style="margin-top:6px">${tile(top,'m')}<div><b style="cursor:pointer" onclick="nav('/p/${top.id}')">${esc(top.name)}</b><div class="mute">${esc(top.level)} · ${esc(priceLabel(top))}</div></div></div>
+      <p class="mute">${esc(top.what)}</p><div class="row">${subBtn(top)}<button class="btn alt" onclick="addStack('${top.id}')">+ Stack</button></div></div>
+      <div style="flex:1;min-width:260px"><div class="mute" style="margin-bottom:6px">Alternatives</div>${c.slice(1,4).map(p=>`<a class="rec" style="display:block;border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:6px;color:var(--ink)" onclick="nav('/p/${p.id}')"><b>${esc(p.name)}</b> <span class="mute">· ${esc(p.level)} · ${esc(priceLabel(p))}</span></a>`).join("")||'<span class="mute">No other close matches.</span>'}</div></div></div>`;
+  }
+  return `<div class="panel"><h2 style="margin-top:0">Your recommended stack</h2><p><b>${lastRec.length}</b> tools · estimated paid cost where listed: <b>~$${est}/mo</b> <span class="mute">(many have free plans; prices are approximate)</span></p>
+    <button class="btn" onclick="lastRec.forEach(i=>{if(!stack.includes(i))stack.push(i)});S('stack',stack);counts();toast('Added all to My stack')">Add all to My stack</button>
+    <p class="mute" style="margin-top:8px">Recommendations are rule-based matches from our catalogue using your answers, not independently tested rankings.</p></div>${html}`;
+}
+// ---------- sell / suggest / stats / affiliates ----------
+function vSell(){
+  return `<div class="panel"><h2 style="margin-top:0">Sell on AI Market</h2>
+  <div class="note">Prototype: submissions are saved in this browser only. A shared database (Supabase) is the next step so every visitor sees approved listings and a full seller portal.</div>
+  <label class="l">Product name</label><input type="text" id="s_name">
+  <label class="l">Website URL</label><input type="url" id="s_url" placeholder="https://">
+  <label class="l">Category</label><select class="f" id="s_cat">${CATS.map(c=>`<option>${esc(c[0])}</option>`).join("")}</select>
+  <label class="l">Short description</label><textarea id="s_desc" rows="3"></textarea>
+  <label class="l">Pricing (e.g. Free plan, paid from $10/mo)</label><input type="text" id="s_price">
+  <button class="btn" onclick="submitProduct()">Submit for review</button> <span id="s_msg" class="mute"></span></div>
+  <div class="panel"><h3 style="margin-top:0">Your submissions</h3><div class="grid">${subs.map(s=>`<div class="card"><h3>${esc(s.name)}</h3><div class="mute">${esc(s.desc)}</div><span class="tag">${s.approved?"Approved":"Pending approval"}</span><button class="btn alt" onclick="approve('${s.id}')">${s.approved?"Unapprove":"Approve (admin demo)"}</button></div>`).join("")||'<p class="mute">Nothing submitted yet.</p>'}</div></div>`;
+}
 function submitProduct(){
   const g=i=>document.getElementById(i).value.trim();
-  if(!g("s_name")||!g("s_url")||!g("s_desc")){document.getElementById("s_msg").textContent=" Please fill name, URL and description.";return}
-  subs.push({id:"u"+Date.now(),name:g("s_name"),url:g("s_url"),cat:g("s_cat"),desc:g("s_desc"),price:g("s_price")||"Not stated",free:/free/i.test(g("s_price")),api:false,pros:"",cons:"",approved:false});
-  S("subs",subs);["s_name","s_url","s_desc","s_price"].forEach(i=>document.getElementById(i).value="");
-  document.getElementById("s_msg").textContent=" Submitted – pending approval.";renderSubs();
+  if(!g("s_name")||!/^https?:\/\//i.test(g("s_url"))||!g("s_desc")){document.getElementById("s_msg").textContent=" Please fill name, a URL starting with https://, and description.";return}
+  let dom="";try{dom=new URL(g("s_url")).hostname.replace(/^www\./,"")}catch(e){}
+  subs.push({id:"u"+Date.now(),name:g("s_name"),url:g("s_url"),domain:dom,cat:g("s_cat"),also:[],desc:g("s_desc"),what:g("s_desc"),best:"",uses:"",level:"Beginner",model:"Freemium",from:null,free:/free/i.test(g("s_price")),api:false,pros:g("s_price")?"Pricing: "+g("s_price"):"",cons:"",approved:false});
+  S("subs",subs);route();toast("Submitted – pending approval");
 }
-function renderSubs(){
-  document.getElementById("subs").innerHTML=subs.map(s=>`<div class="card"><h3>${esc(s.name)}</h3><div class="mute">${esc(s.desc)}</div><span class="tag">${s.approved?"Approved":"Pending approval"}</span>
-  <button class="btn alt" onclick="approve('${s.id}')">${s.approved?"Unapprove":"Approve (admin demo)"}</button></div>`).join("")||'<p class="mute">Nothing submitted yet.</p>';
+function approve(id){const s=subs.find(x=>x.id===id);s.approved=!s.approved;S("subs",subs);route()}
+function vSuggest(){
+  return `<div class="panel"><h2 style="margin-top:0">Suggest an AI tool we're missing</h2>
+  <p class="mute">Know a great AI tool that isn't listed? Tell us and we'll review it.</p>
+  <label class="l">Tool name</label><input type="text" id="g_name">
+  <label class="l">Website</label><input type="url" id="g_url" placeholder="https://">
+  <label class="l">What does it do, and who is it for?</label><textarea id="g_desc" rows="3"></textarea>
+  <label class="l">Your email (optional, if you'd like a reply)</label><input type="text" id="g_mail">
+  <button class="btn" onclick="sendSuggest()">Send suggestion</button> <span id="g_msg" class="mute"></span></div>`;
 }
-function approve(id){const s=subs.find(x=>x.id===id);s.approved=!s.approved;S("subs",subs);renderSubs();render()}
-renderCats();render();
+async function sendSuggest(){
+  const g=i=>document.getElementById(i).value.trim(), m=document.getElementById("g_msg");
+  if(!g("g_name")||!/^https?:\/\//i.test(g("g_url"))){m.textContent=" Please add the tool name and a website starting with https://";return}
+  const body={tool:g("g_name"),website:g("g_url"),about:g("g_desc"),email:g("g_mail")};
+  const list=L("suggestions",[]);list.push(body);S("suggestions",list);
+  if(SUGGEST_ENDPOINT){try{const r=await fetch(SUGGEST_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)});m.textContent=r.ok?" Thank you! Suggestion received.":" Could not send right now.";return}catch(e){m.textContent=" Could not send right now.";return}}
+  if(SUGGEST_EMAIL){location.href="mailto:"+SUGGEST_EMAIL+"?subject="+encodeURIComponent("Tool suggestion: "+body.tool)+"&body="+encodeURIComponent(body.website+"\n\n"+body.about);return}
+  m.textContent=" Saved on this device only (the site owner hasn't connected an inbox yet).";
+}
+function vStats(){
+  const c=L("clicks",{});
+  const rows=Object.keys(c).map(id=>({p:byId(id),c:c[id]})).filter(r=>r.p).sort((a,b)=>((b.c.subscribe||0)+(b.c.website||0))-((a.c.subscribe||0)+(a.c.website||0)));
+  return `<div class="panel"><h2 style="margin-top:0">Click stats</h2><p class="mute">Counts clicks made in this browser only (prototype). A shared database would count every visitor.</p>
+  ${rows.length?"<table><tr><th>Product</th><th>Subscribe clicks</th><th>Website clicks</th><th>Affiliate link?</th></tr>"+rows.map(r=>`<tr><td>${esc(r.p.name)}</td><td>${r.c.subscribe||0}</td><td>${r.c.website||0}</td><td>${isAff(r.p)?"Yes":"No"}</td></tr>`).join("")+"</table>":"<p>No clicks yet.</p>"}</div>`;
+}
+// Owner tools: affiliate hub
+let AH={q:"",stat:""};
+function myAff(){return L("myAff",{})}
+function vAffiliates(){
+  const mine=myAff(), st=L("affStatus",{});
+  let l=P.filter(p=>(!AH.q||p.name.toLowerCase().includes(AH.q.toLowerCase())||p.cat.toLowerCase().includes(AH.q.toLowerCase()))&&(!AH.stat||(st[p.id]||"Not started")===AH.stat));
+  const done=P.filter(p=>st[p.id]==="Approved").length;
+  return `<div class="panel"><h2 style="margin-top:0">Owner tools: affiliate hub</h2>
+   <div class="note"><b>How it works.</b> 1) Click <i>Find program</i> for a tool: it searches for that company's affiliate or partner page (many run programs through networks such as PartnerStack, Impact or Rewardful; some have none). 2) Apply with your own details; each company approves you separately, and some want to see a live site first. 3) When approved, paste your personal link here. 4) Click <b>Download affiliates.json</b> and upload it to your GitHub repo; the live site will then use your links automatically and show a disclosure.</div>
+   <div class="row" style="margin-bottom:10px"><input type="text" style="max-width:260px;margin:0" placeholder="Filter by name or category" value="${esc(AH.q)}" onchange="AH.q=this.value;route()">
+   <select class="s" onchange="AH.stat=this.value;route()">${["","Not started","Applied","Approved","No program / rejected"].map(s=>`<option value="${s}" ${AH.stat===s?"selected":""}>${s||"All statuses"}</option>`).join("")}</select>
+   <button class="btn" onclick="dlAff()">Download affiliates.json</button><button class="btn alt" onclick="dlCsv()">Download tracker (CSV)</button>
+   <span class="mute">${done} approved · ${P.length} tools · only you see your progress (saved in this browser)</span></div>
+   <table><tr><th>Tool</th><th>Category</th><th>Find program</th><th>Status</th><th>Your affiliate link</th></tr>
+   ${l.map(p=>{const q=encodeURIComponent('"'+p.name+'" affiliate program');return `<tr><td><b>${esc(p.name)}</b><br><a href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener" class="mute">${esc(p.domain)}</a></td><td>${esc(p.cat)}</td>
+   <td><a href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">Search</a> · <a href="https://partnerstack.com/search?q=${encodeURIComponent(p.name)}" target="_blank" rel="noopener">PartnerStack</a></td>
+   <td><select class="s" onchange="setAffStatus('${p.id}',this.value)">${["Not started","Applied","Approved","No program / rejected"].map(s=>`<option ${(st[p.id]||"Not started")===s?"selected":""}>${s}</option>`).join("")}</select></td>
+   <td><input type="text" style="margin:0;min-width:220px" placeholder="https://…" value="${esc(mine[p.name]||AFF[p.name]||"")}" onchange="setAffLink('${esc(p.name).replace(/&#39;/g,"\\'")}',this.value)"></td></tr>`}).join("")}</table></div>`;
+}
+function setAffStatus(id,v){const s=L("affStatus",{});s[id]=v;S("affStatus",s)}
+function setAffLink(name,v){const m=myAff();v=v.trim();if(v&&!/^https?:\/\//i.test(v)){alert("Link must start with https://");return}if(v)m[name]=v;else delete m[name];S("myAff",m)}
+function dl(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+function dlAff(){const m=Object.assign({},AFF,myAff());dl("affiliates.json",JSON.stringify(m,null,2),"application/json")}
+function dlCsv(){const st=L("affStatus",{}),m=Object.assign({},AFF,myAff());const rows=[["Tool","Category","Website","Status","Affiliate link"]].concat(P.map(p=>[p.name,p.cat,p.url,st[p.id]||"Not started",m[p.name]||""]));dl("affiliate-tracker.csv",rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("\n"),"text/csv")}
+
+// ---------- finder assistant ----------
+let chatCtx=[];
+function toggleChat(){const c=document.getElementById("chat"),f=document.getElementById("chatFab");const on=!c.classList.contains("on");c.classList.toggle("on",on);f.style.display=on?"none":"block";if(on&&!document.getElementById("chatLog").children.length)botSay("Hi! Tell me what you want to do (for example <i>\"summarize my meetings\"</i> or <i>\"make UGC video ads\"</i>) and I'll point you to the right tools. Typos are fine. You can also say if you're a beginner or want something free.")}
+function botSay(h){const l=document.getElementById("chatLog");const d=document.createElement("div");d.className="msg bot";d.innerHTML=h;l.appendChild(d);l.scrollTop=l.scrollHeight}
+function meSay(t){const l=document.getElementById("chatLog");const d=document.createElement("div");d.className="msg me";d.textContent=t;l.appendChild(d);l.scrollTop=l.scrollHeight}
+function chatSend(){
+  const i=document.getElementById("chatIn"),t=i.value.trim();if(!t)return;i.value="";meSay(t);
+  const refine=/^(free|beginner|easy|cheaper|cheap|advanced|something free|something easier)\b/i.test(t)&&chatCtx.length;
+  chatCtx=refine?chatCtx.concat(t).slice(-3):[t];
+  const q=chatCtx.join(" ");
+  const res=smartSearch(q,all()).slice(0,3), fixed=didYouMean;
+  if(!res.length){botSay("I couldn't find a close match. Try describing the task in different words, like what you want to <i>create</i> or <i>save time on</i>. Or <a onclick=\"nav('/suggest');toggleChat()\">suggest a tool</a> we're missing.");return}
+  const it=parseIntent(q);
+  botSay((fixed?`<span class="mute">Showing results for “${esc(fixed)}”.</span><br>`:"")+"Here are the best matches"+(it.level?" for "+it.level.toLowerCase()+"s":"")+(it.free?" with a free option":"")+":"+res.map(p=>`<a class="rec" onclick="nav('/p/${p.id}');toggleChat()"><b>${esc(p.name)}</b> <span class="mute">· ${esc(p.level)} · ${esc(priceLabel(p))}</span><br><span class="mute">${esc(p.what||p.desc)}</span></a>`).join("")+`<div style="margin-top:8px"><a data-q="${esc(q)}" onclick="goQ(this.dataset.q);toggleChat()">See all matches →</a></div><div class="mute" style="margin-top:6px">Say "free" or "beginner" to narrow these down.</div>`);
+}
+
+// ---------- router ----------
+function route(){
+  const h=(location.hash.slice(1)||"/"), app=document.getElementById("app");
+  if(!P.length){return}
+  let html;
+  if(h==="/")html=vHome();
+  else if(h==="/browse")html=vBrowse();
+  else if(h.startsWith("/p/"))html=vProduct(h.slice(3));
+  else if(h==="/stack")html=vStack();
+  else if(h==="/saved")html=vSaved();
+  else if(h==="/compare")html=vCompare();
+  else if(h==="/builder")html=vBuilder();
+  else if(h==="/sell")html=vSell();
+  else if(h==="/suggest")html=vSuggest();
+  else if(h==="/stats")html=vStats();
+  else if(h==="/affiliates")html=vAffiliates();
+  else html=vHome();
+  const y=window.scrollY;app.innerHTML=html;
+  if((h==="/browse"||h==="/builder")&&app.dataset.last===h)window.scrollTo(0,y);else window.scrollTo(0,0);
+  app.dataset.last=h;counts();
+}
+async function getJSON(u,fallback){try{const r=await fetch(u+"?v="+Math.floor(Date.now()/600000));if(!r.ok)throw 0;return await r.json()}catch(e){return fallback}}
+async function init(){
+  document.getElementById("hc").innerHTML='<option>All</option>'+CATS.map(c=>`<option>${esc(c[0])}</option>`).join("");
+  document.getElementById("subnav").innerHTML='<span onclick="goCat(\'All\')">All products</span>'+CATS.map(c=>`<span onclick="goCat('${esc(c[0])}')">${esc(c[0])}</span>`).join("");
+  TOOLS=await getJSON("tools.json",null);
+  if(!TOOLS){document.getElementById("app").innerHTML='<div class="panel"><b>Could not load tools.json.</b> Make sure tools.json was uploaded next to index.html in your GitHub repository.</div>';return}
+  STATUS=await getJSON("status.json",{});AFF=await getJSON("affiliates.json",{});
+  P=TOOLS;buildVocab();
+  window.addEventListener("hashchange",route);route();
+}
+init();
 </script>
 </body>
 </html>
