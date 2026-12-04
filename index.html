@@ -611,11 +611,12 @@ function route(){
   if((h==="/browse"||h==="/builder")&&app.dataset.last===h)window.scrollTo(0,y);else window.scrollTo(0,0);
   app.dataset.last=h;counts();
 }
-async function getJSON(u,fallback){try{const r=await fetch(u+"?v="+Math.floor(Date.now()/600000));if(!r.ok)throw 0;return await r.json()}catch(e){return fallback}}
+async function getJSON(u,fallback){try{const r=await fetch(u+"?v="+Date.now());if(!r.ok)throw 0;return await r.json()}catch(e){return fallback}}
 async function init(){
   TAX=await getJSON("taxonomy.json",[]);
   document.getElementById("hc").innerHTML='<option value="All">All categories</option>'+TAX.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join("");
   document.getElementById("subnav").innerHTML='<span onclick="goCat(\'All\')">All products</span>'+TAX.slice(0,12).map(g=>`<span onclick="goCat(${g.id})">${g.emoji} ${esc(g.name.split(",")[0].split(" &")[0])}</span>`).join("")+'<span onclick="nav(\'/categories\')"><b>All '+TAX.length+' categories ›</b></span>';
+  if(!TAX.length){document.getElementById("app").innerHTML='<div class="panel"><b>Could not load taxonomy.json.</b> Upload taxonomy.json next to index.html in your GitHub repository (name must be exactly taxonomy.json), then refresh with Ctrl+F5.</div>';return}
   TOOLS=await getJSON("tools.json",null);
   if(!TOOLS){document.getElementById("app").innerHTML='<div class="panel"><b>Could not load tools.json.</b> Make sure tools.json was uploaded next to index.html in your GitHub repository.</div>';return}
   STATUS=await getJSON("status.json",{});AFF=await getJSON("affiliates.json",{});
