@@ -98,6 +98,9 @@
   .rec{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:6px;color:var(--ink);cursor:pointer}
   .rec:hover{border-color:var(--brand);text-decoration:none}
   .cin{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line)}.cin input{flex:1;padding:9px;border:1px solid var(--line);border-radius:8px}
+  .lc{display:none;position:absolute;bottom:5px;left:0;right:0;text-align:center;font-size:10px;font-weight:600;letter-spacing:0;color:#fffd}
+  .tile.nologo .lc{display:block}.tile.l .lc{font-size:15px;bottom:12px}.tile.nologo.s span:first-child,.tile.nologo.m span:first-child{margin-top:-8px}
+  .subl{margin-left:12px}.subl .fl{font-size:13px}.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.catbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.catbox h3{margin:0 0 8px;cursor:pointer}.catbox a{display:inline-block;margin:2px 10px 2px 0;font-size:13px;cursor:pointer}.catbox a.z{color:var(--mute)}
   footer{background:var(--nav);color:#c9d2e3;text-align:center;font-size:12px;padding:26px 18px;line-height:1.6}
   footer a{color:#c9d2e3}
 </style>
@@ -110,11 +113,12 @@
     <input id="hq" placeholder="Describe what you want to do, e.g. &quot;make a logo&quot; or &quot;summarize meetings&quot;" onkeydown="if(event.key==='Enter')doSearch()">
     <button onclick="doSearch()" aria-label="Search">🔍</button>
   </div>
-  <span class="tl" onclick="nav('/builder')">🧩 Stack builder</span>
+  <span class="tl" onclick="nav('/builder')">🧩 Help me choose</span>
+  <span class="tl" onclick="nav('/categories')">☰ All categories</span>
   <span class="tl" onclick="nav('/suggest')">Suggest a tool</span>
   <span class="tl" onclick="nav('/sell')">Sell</span>
   <span class="tl" onclick="nav('/saved')">♥ Saved<span class="count" id="nSaved">0</span></span>
-  <span class="tl" onclick="nav('/stack')">🛒 My stack<span class="count" id="nStack">0</span></span>
+  <span class="tl" onclick="nav('/stack')">🛒 My list<span class="count" id="nStack">0</span></span>
 </div>
 <div class="sub" id="subnav"></div>
 <div id="app"><div class="panel">Loading catalogue…</div></div>
@@ -151,12 +155,17 @@ const L=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){retur
 const S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let reviews=L("reviews",{}), subs=L("subs",[]), stack=L("stack",[]), saved=L("saved",[]), recent=L("recent",[]), cmp=[];
-const blankF=()=>({cat:"All",q:"",price:"",rating:0,api:false,sort:"featured",level:"",model:"",budget:"",live:false});
+const blankF=()=>({cat:"All",sub:"",q:"",price:"",rating:0,api:false,sort:"featured",level:"",model:"",budget:"",live:false});
 let F=blankF();
 const resetF=o=>{F=Object.assign(blankF(),o||{})};
 let didYouMean="";
 
-const inCat=(p,c)=>p.cat===c||(p.also||[]).includes(c);
+let TAX=[];
+const gById=id=>TAX.find(g=>g.id===+id);
+const gName=id=>{const g=gById(id);return g?g.name:"All categories"};
+const inCat=(p,c)=>(p.g||[]).includes(+c);
+const inSub=(p,sid)=>(p.s||[]).includes(sid);
+const catLabel=p=>p.pg?gName(p.pg):(p.cat||"");
 const isDead=p=>(STATUS[p.id]||{}).status==="dead";
 const all=()=>P.filter(p=>!isDead(p)).concat(subs.filter(s=>s.approved));
 const byId=id=>all().find(p=>String(p.id)===String(id));
@@ -183,13 +192,13 @@ function hue(s){let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;re
 function ini(n){const w=n.replace(/[^A-Za-z0-9 ]/g," ").trim().split(/\s+/);return (w.length>1?w[0][0]+w[1][0]:w[0].slice(0,2)).toUpperCase()}
 function tile(p,size){
   const h=hue(p.name), bg=`linear-gradient(135deg,hsl(${h},68%,52%),hsl(${(h+45)%360},70%,40%))`;
-  const logo=p.domain?`<img alt="${esc(p.name)} logo" loading="lazy" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(p.domain)}&sz=128" onload="if(this.naturalWidth<33)this.remove()" onerror="this.remove()">`:"";
-  return `<div class="tile ${size}" style="background:${bg}" onclick="nav('/p/${p.id}')"><span style="position:absolute">${esc(ini(p.name))}</span>${logo}</div>`;
+  const logo=p.domain?`<img alt="${esc(p.name)} logo" loading="lazy" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(p.domain)}&sz=128" onload="if(this.naturalWidth<33){this.parentNode.classList.add('nologo');this.remove()}" onerror="this.parentNode.classList.add('nologo');this.remove()">`:"";
+  return `<div class="tile ${size}${p.domain?'':' nologo'}" style="background:${bg}" onclick="nav('/p/${p.id}')"><span style="position:absolute">${esc(ini(p.name))}</span>${logo}<span class="lc">Logo coming soon</span></div>`;
 }
 function ratingHTML(p){const n=rv(p.id).length,a=avg(p.id);return `<div class="row"><span class="stars">${stars(a)}</span><span class="mute">${n?a.toFixed(1)+" ("+n+")":"No reviews yet"}</span></div>`}
 function badges(p){return (isPick(p)?'<span class="tag pick">Editor\'s pick</span>':'')+(isPartner(p)?'<span class="tag part">Partner</span>':'')+(p.free?'<span class="tag free">Free plan</span>':'')}
 function track(id,where){const c=L("clicks",{});const k=String(id);c[k]=c[k]||{subscribe:0,website:0};c[k][where]=(c[k][where]||0)+1;S("clicks",c)}
-const subBtn=(p,cls)=>`<a class="btn ${cls||''}" href="${esc(link(p))}" target="_blank" rel="noopener sponsored" onclick="track('${p.id}','subscribe')">Subscribe ↗</a>`;
+const subBtn=(p,cls)=>`<a class="btn ${cls||''}" href="${esc(link(p))}" target="_blank" rel="noopener sponsored" onclick="track('${p.id}','subscribe')">Get started ↗</a>`;
 function fresh(p){
   const s=STATUS[p.id];
   if(!s||!s.checked)return '<span class="mute">Link not yet automatically checked</span>';
@@ -273,11 +282,11 @@ function card(p){
     ${tile(p,'s')}
     <div>${badges(p)}</div>
     <h3 onclick="nav('/p/${p.id}')">${esc(p.name)}</h3>
-    <div class="mute">${esc(p.cat)} · ${esc(p.level)}</div>
+    <div class="mute">${esc(catLabel(p))} · ${esc(p.level)}</div>
     <div class="clamp">${esc(p.what||p.desc)}</div>
     ${ratingHTML(p)}
     <div class="price">${esc(priceLabel(p))}</div>
-    <div class="row">${subBtn(p)}<button class="btn alt" onclick="addStack('${p.id}')">+ Stack</button></div>
+    <div class="row">${subBtn(p)}<button class="btn alt" onclick="addStack('${p.id}')">+ Add to list</button></div>
     <label class="mute"><input type="checkbox" ${cmp.includes(p.id)?'checked':''} onchange="toggleCmp('${p.id}',this.checked)"> Compare</label>
   </div>`;
 }
@@ -285,7 +294,7 @@ const hrow=(title,list,more)=>list.length?`<div class="sec"><h2>${title}${more?`
 
 // ---------- actions ----------
 function toggleSave(id){saved=saved.includes(id)?saved.filter(x=>x!==id):saved.concat(id);S("saved",saved);counts();route()}
-function addStack(id){if(!stack.includes(id)){stack.push(id);S("stack",stack)}counts();toast("Added to My stack")}
+function addStack(id){if(!stack.includes(id)){stack.push(id);S("stack",stack)}counts();toast("Added to My list")}
 function rmStack(id){stack=stack.filter(x=>x!==id);S("stack",stack);counts();route()}
 function toggleCmp(id,on){if(on){if(cmp.length>=4){alert("You can compare up to 4 products.");route();return}if(!cmp.includes(id))cmp.push(id)}else cmp=cmp.filter(x=>x!==id);cbar()}
 function clearCmp(){cmp=[];cbar();route()}
@@ -294,29 +303,34 @@ function counts(){document.getElementById("nSaved").textContent=saved.length;doc
 function toast(m){const t=document.createElement("div");t.textContent=m;t.style.cssText="position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#0f1b2d;color:#fff;padding:10px 18px;border-radius:8px;z-index:50;font-size:14px";document.body.appendChild(t);setTimeout(()=>t.remove(),1600)}
 function nav(p){if(location.hash==="#"+p)route();else location.hash="#"+p}
 function doSearch(){resetF({cat:document.getElementById("hc").value,q:document.getElementById("hq").value.trim()});nav("/browse")}
-function goCat(c){resetF({cat:c});document.getElementById("hq").value="";nav("/browse")}
+function goCat(c,sub){resetF({cat:String(c),sub:sub||""});document.getElementById("hq").value="";nav("/browse")}
 function goQ(q,extra){resetF(Object.assign({q},extra||{}));document.getElementById("hq").value=q;nav("/browse")}
 function setF(k,v){F[k]=v;route()}
 function useTag(el){goQ(el.dataset.q)}
 
 // ---------- views ----------
 function catCount(c){return all().filter(p=>inCat(p,c)).length}
+function subCount(sid){return all().filter(p=>inSub(p,sid)).length}
+function vCategories(){
+  return `<h2>All categories</h2><p class="mute">${TAX.length} categories, ${TAX.reduce((a,g)=>a+g.subs.length,0)} subcategories. Greyed-out subcategories have no tools yet; we are adding more all the time. <a onclick="nav('/suggest')">Suggest a tool</a>.</p>
+  <div class="catgrid">${TAX.map(g=>`<div class="catbox"><h3 onclick="goCat(${g.id})">${g.emoji} ${esc(g.name)} <span class="mute" style="font-weight:400;font-size:13px">(${catCount(g.id)})</span></h3>${g.subs.map(s=>{const n=subCount(s.id);return `<a class="${n?'':'z'}" onclick="goCat(${g.id},'${s.id}')">${esc(s.name)}${n?` (${n})`:''}</a>`}).join("")}</div>`).join("")}</div>`;
+}
 function vHome(){
   const free=all().filter(p=>p.free).slice(0,14);
-  return `<div class="banner"><h1>Every AI product. One marketplace.</h1><p>${all().length} AI tools in ${CATS.length} categories. Describe what you want to do and we'll find the right one.</p>
+  return `<div class="banner"><h1>Every AI product. One marketplace.</h1><p>${all().length} AI tools in ${TAX.length} categories. Describe what you want to do and we'll find the right one.</p>
     <p style="margin-top:12px">Try: ${["edit my podcast","translate a contract","build a website for my bakery","answer customer questions","turn a long video into shorts"].map(x=>`<span class="chipx" data-q="${esc(x)}" onclick="useTag(this)">${esc(x)}</span>`).join("")}</p></div>
-  <div class="sec"><h2>What do you want to do? <small><a onclick="nav('/builder')">Build a whole AI stack →</a></small></h2>
+  <div class="sec"><h2>What do you want to do? <small><a onclick="nav('/builder')">Not sure where to start? Tell us about your business →</a></small></h2>
     <div class="tasks">${TASKS.map(t=>`<div class="task" data-q="${esc(t[2])}" onclick="useTag(this)"><i>${t[0]}</i>${esc(t[1])}</div>`).join("")}</div></div>
-  <div class="sec"><h2>Browse by category</h2><div class="tiles">${CATS.map(c=>`<div class="ctile" onclick="goCat('${esc(c[0])}')"><i>${c[1]}</i>${esc(c[0])}<small>${catCount(c[0])} tools</small></div>`).join("")}</div></div>
+  <div class="sec"><h2>Browse by category <small><a onclick="nav('/categories')">See every subcategory →</a></small></h2><div class="tiles">${TAX.map(g=>`<div class="ctile" onclick="goCat(${g.id})"><i>${g.emoji}</i>${esc(g.name)}<small>${catCount(g.id)} tools</small></div>`).join("")}</div></div>
   ${hrow("Editor's picks",PICKS.map(n=>all().find(p=>p.name===n)).filter(Boolean))}
   ${hrow("Recently viewed",recent.map(byId).filter(Boolean).slice(0,10))}
   ${hrow("Free to start",free,"resetF({price:'free'});nav('/browse')")}
-  ${hrow("Create video & animate images",all().filter(p=>inCat(p,"Video")||inCat(p,"Image Animation")).slice(0,14),"goCat('Video')")}
-  ${hrow("UGC ads & AI influencers",all().filter(p=>inCat(p,"UGC & AI Influencers")).slice(0,14),"goCat('UGC & AI Influencers')")}
-  ${hrow("Build with AI",all().filter(p=>p.cat==="Coding").slice(0,14),"goCat('Coding')")}`;
+  ${hrow("Create video & animate images",all().filter(p=>inCat(p,3)).slice(0,14),"goCat(3)")}
+  ${hrow("UGC ads & AI influencers",all().filter(p=>inCat(p,42)).slice(0,14),"goCat(42)")}
+  ${hrow("Build with AI",all().filter(p=>p.pg===7).slice(0,14),"goCat(7)")}`;
 }
 function filtered(){
-  let base=all().filter(p=>(F.cat==="All"||inCat(p,F.cat))&&(!F.price||(F.price==="free"?p.free:!p.free))&&(!F.api||p.api)&&(!F.rating||avg(p.id)>=F.rating)&&(!F.level||p.level===F.level)&&(!F.model||p.model===F.model)&&(!F.budget||(F.budget==="0"?p.free:(p.free||(p.from!=null&&p.from<=+F.budget))))&&(!F.live||["ok","blocked"].includes((STATUS[p.id]||{}).status)));
+  let base=all().filter(p=>(F.cat==="All"||inCat(p,F.cat))&&(!F.sub||inSub(p,F.sub))&&(!F.price||(F.price==="free"?p.free:!p.free))&&(!F.api||p.api)&&(!F.rating||avg(p.id)>=F.rating)&&(!F.level||p.level===F.level)&&(!F.model||p.model===F.model)&&(!F.budget||(F.budget==="0"?p.free:(p.free||(p.from!=null&&p.from<=+F.budget))))&&(!F.live||["ok","blocked"].includes((STATUS[p.id]||{}).status)));
   let l=F.q?smartSearch(F.q,base):(didYouMean="",base.slice());
   if(F.sort==="name")l.sort((a,b)=>a.name.localeCompare(b.name));
   else if(F.sort==="rating")l.sort((a,b)=>avg(b.id)-avg(a.id)||a.name.localeCompare(b.name));
@@ -326,12 +340,12 @@ function filtered(){
 }
 function radio(name,key,opts){return opts.map(o=>`<label><input type="radio" name="${name}" ${String(F[key])===String(o[0])?"checked":""} onchange="setF('${key}',${typeof o[0]==='number'?o[0]:`'${o[0]}'`})"> ${o[1]}</label>`).join("")}
 function vBrowse(){
-  const l=filtered(), cats=[["All","All categories",all().length]].concat(CATS.map(c=>[c[0],c[0],catCount(c[0])]));
+  const l=filtered(), cats=[["All","All categories",all().length]].concat(TAX.map(g=>[String(g.id),g.name,catCount(g.id)]));
   const it=parseIntent(F.q);
   return `<div class="browse">
    <div class="side">
      <div class="fl" onclick="resetF({q:F.q});route()"><b>↺ Reset filters</b></div>
-     <h4>Category</h4>${cats.map(c=>`<div class="fl ${F.cat===c[0]?'on':''}" onclick="setF('cat','${esc(c[0])}')">${esc(c[1])}<span>${c[2]}</span></div>`).join("")}
+     <h4>Category</h4>${cats.map(c=>`<div class="fl ${F.cat===c[0]?'on':''}" onclick="goCat('${c[0]}')">${esc(c[1])}<span>${c[2]}</span></div>${F.cat===c[0]&&c[0]!=="All"?`<div class="subl"><div class="fl ${F.sub?'':'on'}" onclick="setF('sub','')">Everything in this category</div>${gById(c[0]).subs.map(s=>{const n=subCount(s.id);return `<div class="fl ${F.sub===s.id?'on':''}" ${n?'':'style="opacity:.5"'} onclick="setF('sub','${s.id}')">${esc(s.name)}<span>${n}</span></div>`}).join("")}</div>`:""}`).join("")}
      <h4>Skill level</h4>${radio("lv","level",[["","Any"],["Beginner","Beginner-friendly"],["Intermediate","Some experience"],["Advanced","Developers / experts"]])}
      <h4>Pricing model</h4>${radio("pm","model",[["","Any"],["Freemium","Free plan + paid upgrades"],["Free trial","Free trial"],["Open source / free","Free / open source"],["Pay-as-you-go","Pay as you go"],["Paid","Paid only"],["Contact sales","Contact for pricing"]])}
      <h4>Budget</h4>
@@ -344,27 +358,31 @@ function vBrowse(){
    </div>
    <div>
      ${didYouMean?`<div class="fix">Showing results for <b>${esc(didYouMean)}</b> (we corrected a possible typo).</div>`:""}
-     <div class="top-controls"><div><b>${l.length}</b> results${F.q?` for "<b>${esc(F.q)}</b>"`:""}${F.cat!=="All"?` in <b>${esc(F.cat)}</b>`:""}${it.level?` · for ${it.level.toLowerCase()}s`:""}${it.free?" · free options first":""}</div>
+     <div class="top-controls"><div><b>${l.length}</b> results${F.q?` for "<b>${esc(F.q)}</b>"`:""}${F.cat!=="All"?` in <b>${esc(gName(F.cat))}${F.sub?" › "+esc(((gById(F.cat)||{subs:[]}).subs.find(s=>s.id===F.sub)||{}).name||""):""}</b>`:""}${it.level?` · for ${it.level.toLowerCase()}s`:""}${it.free?" · free options first":""}</div>
        <div>Sort by <select class="s" onchange="setF('sort',this.value)">
         <option value="featured" ${F.sort==="featured"?"selected":""}>${F.q?"Best match":"Featured"}</option>
         <option value="rating" ${F.sort==="rating"?"selected":""}>Customer rating</option>
         <option value="low" ${F.sort==="low"?"selected":""}>Price: low to high</option>
         <option value="name" ${F.sort==="name"?"selected":""}>Name A–Z</option></select></div></div>
-     <div class="grid">${l.map(card).join("")||'<div class="panel">No products match. Try different words or remove a filter. Not listed? <a onclick="nav(\'/suggest\')">Suggest a tool</a>.</div>'}</div>
+     <div class="grid">${l.map(card).join("")||`<div class="panel">${F.cat!=="All"&&!catCount(F.cat)?"We have not listed any tools in this category yet. ":"No products match. Try different words or remove a filter. "}Not listed? <a onclick="nav('/suggest')">Suggest a tool</a>.</div>`}</div>
    </div></div>`;
 }
+// Searches use the tool's exact name plus its website address, so a name like "Bolt" finds bolt.new and not hardware.
+function sq(p,extra){return encodeURIComponent(`"${p.name}" ${p.domain||""} ${extra||""}`.trim())}
+const VISUAL_GROUPS=[2,3,24,29,30,31,42,8,5];
+const isVisual=p=>(p.g||[]).some(g=>VISUAL_GROUPS.includes(g));
 function ext(p){
-  const q=encodeURIComponent(p.name);
-  return `<a href="https://www.google.com/search?q=${q}+reviews" target="_blank" rel="noopener">Google</a> · <a href="https://www.g2.com/search?query=${q}" target="_blank" rel="noopener">G2</a> · <a href="https://www.trustpilot.com/search?query=${q}" target="_blank" rel="noopener">Trustpilot</a> · <a href="https://www.producthunt.com/search?q=${q}" target="_blank" rel="noopener">Product Hunt</a>`;
+  const d=encodeURIComponent(p.domain||p.name);
+  return `<a href="https://www.google.com/search?q=${sq(p,'review')}" target="_blank" rel="noopener">Google</a> · <a href="https://www.g2.com/search?query=${d}" target="_blank" rel="noopener">G2</a> · <a href="https://www.trustpilot.com/search?query=${d}" target="_blank" rel="noopener">Trustpilot</a> · <a href="https://www.producthunt.com/search?q=${encodeURIComponent(p.name)}" target="_blank" rel="noopener">Product Hunt</a><div class="mute" style="margin-top:4px">These open searches on other sites, and we can't check ahead of time what they will find. Nothing there? Be the first: post your own honest review on Google or Trustpilot.</div>`;
 }
 function vProduct(id){
   const p=byId(id); if(!p)return '<div class="panel">Product not found. <a onclick="nav(\'/\')">Go home</a></div>';
   recent=[p.id].concat(recent.filter(x=>x!==p.id)).slice(0,12);S("recent",recent);
   const r=rv(p.id), n=r.length, a=avg(p.id);
   const dist=[5,4,3,2,1].map(s=>({s,c:r.filter(x=>x.stars===s).length}));
-  const also=all().filter(x=>inCat(x,p.cat)&&x.id!==p.id).slice(0,12);
+  const also=all().filter(x=>(x.pg&&x.pg===p.pg)&&x.id!==p.id).slice(0,12);
   const q=encodeURIComponent(p.name);
-  return `<div class="crumb"><a onclick="nav('/')">Home</a> › <a onclick="goCat('${esc(p.cat)}')">${esc(p.cat)}</a> › ${esc(p.name)}</div>
+  return `<div class="crumb"><a onclick="nav('/')">Home</a> › <a onclick="goCat(${p.pg||"'All'"})">${esc(catLabel(p))}</a> › ${esc(p.name)}</div>
   <div class="panel pd">
     <div>${tile(p,'l')}</div>
     <div>
@@ -379,7 +397,7 @@ function vProduct(id){
       <p><span class="tag">${esc(p.level)}</span><span class="tag">${esc(p.model)}</span>${p.api?'<span class="tag">Has API</span>':""}${(p.also||[]).map(c=>`<span class="tag">${esc(c)}</span>`).join("")}</p>
       ${p.uses?`<b>Things you can do with it</b><div style="margin:6px 0 10px">${p.uses.split(",").map(u=>`<span class="tag" style="cursor:pointer" data-q="${esc(u.trim())}" onclick="useTag(this)">${esc(u.trim())}</span>`).join("")}</div>`:""}
       <b>See what people make with it</b>
-      <div style="margin:6px 0 10px"><a href="https://www.google.com/search?tbm=isch&q=${q}+examples" target="_blank" rel="noopener">Example images</a> · <a href="https://www.youtube.com/results?search_query=${q}+tutorial" target="_blank" rel="noopener">Video tutorials</a></div>
+      <div style="margin:6px 0 10px">${isVisual(p)?`<a href="https://www.google.com/search?tbm=isch&q=${sq(p,'AI examples')}" target="_blank" rel="noopener">Example images</a> · `:""}<a href="https://www.youtube.com/results?search_query=${sq(p,'AI tutorial review')}" target="_blank" rel="noopener">Videos on YouTube</a><div class="mute" style="margin-top:4px">Opens a search on that site; we can't check beforehand what it finds. If nothing useful comes up, be the first to post your own review or creation and tag the tool.</div></div>
       <b>At a glance</b>
       <ul><li><b>Skill level:</b> ${p.level==="Beginner"?"Beginner-friendly":p.level==="Intermediate"?"Easier with some experience":"Best for developers / experienced users"}</li>
       ${p.pros?`<li><b>Strengths:</b> ${esc(p.pros)}</li>`:""}${p.cons?`<li><b>Limitations:</b> ${esc(p.cons)}</li>`:""}<li><b>API:</b> ${p.api?"Available":"Not listed"}</li><li><b>Listing reviewed:</b> ${REVIEWED}</li></ul>
@@ -388,8 +406,8 @@ function vProduct(id){
     <div class="buybox">
       <div class="price" style="font-size:18px">${esc(priceLabel(p))}</div>
       <p class="mute">You subscribe on the vendor's website. Prices and plans change; confirm there.</p>
-      <a class="btn gold block" href="${esc(link(p))}" target="_blank" rel="noopener sponsored" onclick="track('${p.id}','subscribe')">Subscribe ↗</a>
-      <button class="btn block" onclick="addStack('${p.id}')">Add to My stack</button>
+      <a class="btn gold block" href="${esc(link(p))}" target="_blank" rel="noopener sponsored" onclick="track('${p.id}','subscribe')">Get started ↗</a>
+      <button class="btn block" onclick="addStack('${p.id}')">Add to My list</button>
       <button class="btn alt block" onclick="toggleSave('${p.id}')">${saved.includes(p.id)?"♥ Saved":"♡ Save for later"}</button>
       <label class="mute"><input type="checkbox" ${cmp.includes(p.id)?'checked':''} onchange="toggleCmp('${p.id}',this.checked)"> Add to compare</label>
       <p class="mute"><a href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener" onclick="track('${p.id}','website')">Visit website</a></p>
@@ -424,59 +442,67 @@ function addReview(id){
 function vStack(){
   const items=stack.map(byId).filter(Boolean);
   const total=items.reduce((s,p)=>s+(p.from||0),0), unknown=items.filter(p=>!p.from).length;
-  return `<div class="panel"><h2 style="margin-top:0">My AI stack</h2>
-   <div class="note">Your stack is a shopping list. Each product is subscribed to on its vendor's website with the Subscribe button. (Paying inside this site needs vendor agreements and a payment processor, planned for a later phase.)</div>
-   ${items.map(p=>`<div class="stackrow">${tile(p,'m')}<div><h3 style="margin:0;cursor:pointer" onclick="nav('/p/${p.id}')">${esc(p.name)}</h3><div class="mute">${esc(p.cat)}</div><div class="price">${esc(priceLabel(p))}</div></div><div class="row">${subBtn(p)}<button class="btn alt" onclick="rmStack('${p.id}')">Remove</button></div></div>`).join("")||'<p class="mute">Your stack is empty. Add products with the "+ Stack" button, or let the <a onclick="nav(\'/builder\')">Stack builder</a> suggest a set.</p>'}
+  return `<div class="panel"><h2 style="margin-top:0">My list</h2>
+   <div class="note">Your list is a shopping list of tools you like. Each product is subscribed to on its vendor's website with the Get started button. (Paying inside this site needs vendor agreements and a payment processor, planned for a later phase.)</div>
+   ${items.map(p=>`<div class="stackrow">${tile(p,'m')}<div><h3 style="margin:0;cursor:pointer" onclick="nav('/p/${p.id}')">${esc(p.name)}</h3><div class="mute">${esc(catLabel(p))}</div><div class="price">${esc(priceLabel(p))}</div></div><div class="row">${subBtn(p)}<button class="btn alt" onclick="rmStack('${p.id}')">Remove</button></div></div>`).join("")||'<p class="mute">Your list is empty. Add products with the "Add to list" button, or <a onclick="nav(\'/builder\')">tell us about your business</a> and we\'ll suggest a set.</p>'}
    ${items.length?`<p style="font-size:17px;margin-top:16px"><b>Estimated paid plans:</b> ~$${total}/mo${unknown?` <span class="mute">(+ ${unknown} product${unknown>1?"s":""} with no listed price)</span>`:""}</p><p class="mute">Estimate uses only the "from" prices shown and may differ from vendor pricing.</p>`:""}</div>`;
 }
 function vSaved(){const l=saved.map(byId).filter(Boolean);return `<div class="panel"><h2 style="margin-top:0">Saved for later</h2>${l.length?`<div class="grid">${l.map(card).join("")}</div>`:'<p class="mute">Nothing saved yet. Tap the ♡ on any product.</p>'}</div>`}
 function vCompare(){
   const items=cmp.map(byId).filter(Boolean);
   if(items.length<2)return '<div class="panel"><h2 style="margin-top:0">Compare products</h2>Tick "Compare" on at least 2 products, then come back here.</div>';
-  const rows=[["",p=>tile(p,'m')],["Category",p=>esc(p.cat)],["What it is",p=>esc(p.what||p.desc)],["Best for",p=>esc(p.best||"—")],["Skill level",p=>esc(p.level)],["Pricing model",p=>esc(p.model)],["Pricing",p=>esc(priceLabel(p))],["Free plan",p=>p.free?"Yes":"No"],["API",p=>p.api?"Yes":"Not listed"],["Strengths",p=>esc(p.pros||"—")],["Limitations",p=>esc(p.cons||"—")],["Rating on AI Market",p=>avg(p.id)?avg(p.id).toFixed(1)+" / 5 ("+rv(p.id).length+")":"No reviews yet"],["Link status",p=>fresh(p)],["",p=>subBtn(p)]];
+  const rows=[["",p=>tile(p,'m')],["Category",p=>esc(catLabel(p))],["What it is",p=>esc(p.what||p.desc)],["Best for",p=>esc(p.best||"—")],["Skill level",p=>esc(p.level)],["Pricing model",p=>esc(p.model)],["Pricing",p=>esc(priceLabel(p))],["Free plan",p=>p.free?"Yes":"No"],["API",p=>p.api?"Yes":"Not listed"],["Strengths",p=>esc(p.pros||"—")],["Limitations",p=>esc(p.cons||"—")],["Rating on AI Market",p=>avg(p.id)?avg(p.id).toFixed(1)+" / 5 ("+rv(p.id).length+")":"No reviews yet"],["Link status",p=>fresh(p)],["",p=>subBtn(p)]];
   return `<h2>Compare products</h2><p class="mute">Every product is shown against the same criteria. Scores from independent hands-on testing are not available yet.</p><table>${"<tr><th></th>"+items.map(p=>`<th>${esc(p.name)}</th>`).join("")+"</tr>"}${rows.map(r=>`<tr><th>${r[0]}</th>`+items.map(p=>`<td>${r[1](p)}</td>`).join("")+"</tr>").join("")}</table>`;
 }
-// ---------- stack builder ----------
-let B={needs:[],level:"",budget:"",biz:""};
+// ---------- "tell us about your business" ----------
+const BIZ=[["Restaurant, café or bakery",[7,8,1,2,13]],["Online store",[1,2,5,8,13,9]],["Consultant, coach or freelancer",[0,2,9,13,12]],["Real estate agent",[1,2,4,9,7]],["Law, accounting or professional office",[19,0,12,9,13]],["Health or wellness practice",[20,12,1,9]],["Marketing or creative agency",[1,2,4,5,6,7]],["Contractor or home services",[1,8,9,12,13]],["Teacher, tutor or school",[22,21,0,18,12]],["Nonprofit or community group",[0,1,2,7,12]],["Content creator or influencer",[4,14,7,1,3]],["Starting a new company",[2,9,7,8,21,13]],["Student",[16,0,22,21,12]],["Something else",[0,9,12]]];
+const GOALS=[[0,"Write emails, posts or documents"],[1,"Create images or photos"],[2,"Make a logo or brand look"],[3,"Bring photos to life (animate)"],[4,"Make videos"],[5,"Make video ads"],[6,"Create an AI spokesperson / influencer"],[7,"Run my social media"],[8,"Answer customer questions automatically"],[9,"Get a website"],[10,"Design an app or website layout"],[11,"Build software or an app"],[12,"Take notes in meetings"],[13,"Save time on repetitive work"],[14,"Add voiceover or music"],[15,"Turn speech into text"],[16,"Research a topic"],[17,"Make sense of my spreadsheets"],[18,"Translate things"],[19,"Review contracts"],[20,"Medical notes"],[21,"Make presentations"],[22,"Study, teach or learn"],[23,"Find customers & sell more"]];
+let B={needs:[],level:"",budget:"",biz:"",text:"",go:false};
+function setBiz(v){B.biz=v;const x=BIZ.find(b=>b[0]===v);if(x)B.needs=x[1].slice();B.go=false;route()}
 function vBuilder(){
-  const res=B.needs.length?buildStack():"";
-  return `<div class="panel"><h2 style="margin-top:0">🧩 Stack builder</h2>
-   <p>Tell us what you do and what you need, and we'll recommend a combination of tools from our catalogue.</p>
-   <label class="l">What do you do? (optional, e.g. "I run a bakery" or "I'm a student")</label>
-   <input type="text" id="b_biz" value="${esc(B.biz)}" onchange="B.biz=this.value">
-   <div class="mute" style="margin-bottom:6px">Quick start:</div>
-   <div>${Object.keys(PRESETS).map(k=>`<span class="chipx" style="background:#eeecff;color:var(--brand)" onclick="B.needs=PRESETS['${k}'].slice();route()">${k}</span>`).join("")}</div>
-   <p style="margin:14px 0 4px"><b>What do you need help with?</b> (pick any)</p>
-   <div>${TASKS.map((t,i)=>`<span class="bneed ${B.needs.includes(i)?'on':''}" onclick="toggleNeed(${i})">${t[0]} ${esc(t[1])}</span>`).join("")}</div>
+  const res=B.go&&(B.needs.length||B.text)?buildStack():"";
+  return `<div class="panel"><h2 style="margin-top:0">🧩 Tell us about your business</h2>
+   <p>Answer a few quick questions in plain English. We'll suggest a starter set of AI tools that fit, no tech knowledge needed.</p>
+   <label class="l">1. What kind of business or work do you do?</label>
+   <select class="f" onchange="setBiz(this.value)"><option value="">Pick one…</option>${BIZ.map(b=>`<option ${B.biz===b[0]?"selected":""}>${esc(b[0])}</option>`).join("")}</select>
+   <p style="margin:14px 0 4px"><b>2. What would you like help with?</b> <span class="mute">(we pre-picked some; tap to change)</span></p>
+   <div>${GOALS.map(g=>`<span class="bneed ${B.needs.includes(g[0])?'on':''}" onclick="toggleNeed(${g[0]})">${esc(g[1])}</span>`).join("")}</div>
    <div class="row" style="margin-top:12px">
-     <div><label class="l">Your experience with AI</label><br><select class="s" onchange="B.level=this.value;route()"><option value="" ${B.level===""?"selected":""}>Any</option><option value="Beginner" ${B.level==="Beginner"?"selected":""}>Beginner</option><option value="Intermediate" ${B.level==="Intermediate"?"selected":""}>Some experience</option><option value="Advanced" ${B.level==="Advanced"?"selected":""}>Advanced / developer</option></select></div>
-     <div><label class="l">Budget per tool</label><br><select class="s" onchange="B.budget=this.value;route()"><option value="" ${B.budget===""?"selected":""}>Any</option><option value="0" ${B.budget==="0"?"selected":""}>Free plan only</option><option value="20" ${B.budget==="20"?"selected":""}>Up to ~$20/mo</option></select></div>
-   </div></div>${res}`;
+     <div><label class="l">3. How comfortable are you with technology?</label><br><select class="s" onchange="B.level=this.value;B.go=false;route()"><option value="" ${B.level===""?"selected":""}>No preference</option><option value="Beginner" ${B.level==="Beginner"?"selected":""}>I'm new to this, keep it simple</option><option value="Intermediate" ${B.level==="Intermediate"?"selected":""}>I'm okay with tech</option><option value="Advanced" ${B.level==="Advanced"?"selected":""}>I'm technical</option></select></div>
+     <div><label class="l">4. What can you spend per tool?</label><br><select class="s" onchange="B.budget=this.value;B.go=false;route()"><option value="" ${B.budget===""?"selected":""}>No limit</option><option value="0" ${B.budget==="0"?"selected":""}>Free only</option><option value="20" ${B.budget==="20"?"selected":""}>Up to about $20 a month</option></select></div>
+   </div>
+   <label class="l" style="margin-top:12px">5. Anything else we should know? <span class="mute">(optional, in your own words)</span></label>
+   <input type="text" id="b_text" value="${esc(B.text)}" placeholder="e.g. I sell handmade candles and I'm tired of answering the same questions" onchange="B.text=this.value" onkeydown="if(event.key==='Enter'){B.text=this.value;B.go=true;route()}">
+   <div style="margin-top:14px"><button class="btn" onclick="B.text=document.getElementById('b_text').value;B.go=true;route()">Show me my combo →</button></div>
+   ${B.go&&!B.needs.length&&!B.text?'<p class="warn">Pick a business type or at least one thing you want help with.</p>':""}</div>${res}`;
 }
-function toggleNeed(i){B.needs=B.needs.includes(i)?B.needs.filter(x=>x!==i):B.needs.concat(i);route()}
+function toggleNeed(i){B.needs=B.needs.includes(i)?B.needs.filter(x=>x!==i):B.needs.concat(i);B.go=false;route()}
 function pickFor(q,n){
   let base=all();
   if(B.level){const lv=base.filter(p=>B.level==="Beginner"?p.level==="Beginner":B.level==="Intermediate"?p.level!=="Advanced":true);if(lv.length)base=lv}
   if(B.budget==="0")base=base.filter(p=>p.free);else if(B.budget==="20")base=base.filter(p=>p.free||(p.from!=null&&p.from<=20));
   let l=smartSearch(q+(B.level==="Beginner"?" beginner":"")+(B.budget==="0"?" free":""),base);
-  if(B.biz){const bp=prep(B.biz);l=l.map(p=>({p,s:score(p,prep(q))+score(p,bp)*0.3})).sort((a,b)=>b.s-a.s).map(x=>x.p)}
+  if(B.text){const bp=prep(B.text);l=l.map(p=>({p,s:score(p,prep(q))+score(p,bp)*0.3})).sort((a,b)=>b.s-a.s).map(x=>x.p)}
   return l.slice(0,n);
 }
 let lastRec=[];
-function buildStack(){
-  lastRec=[];const used=new Set();let est=0,html="";
-  for(const i of B.needs){
-    const t=TASKS[i];let c=pickFor(t[2],4).filter(p=>!used.has(p.id));if(!c.length)c=pickFor(t[2],1);
-    const top=c[0];if(!top)continue;used.add(top.id);lastRec.push(top.id);est+=top.from||0;
-    html+=`<div class="sec"><h2>${t[0]} ${esc(t[1])}</h2>
-      <div class="row" style="align-items:stretch"><div style="flex:1;min-width:260px;border:2px solid var(--brand);border-radius:12px;padding:12px"><span class="tag pick">Recommended</span>
+function recBlock(t,emoji,q,used){
+  let c=pickFor(q,4).filter(p=>!used.has(p.id));if(!c.length)c=pickFor(q,1);
+  const top=c[0];if(!top)return "";used.add(top.id);lastRec.push(top.id);
+  return `<div class="sec"><h2>${emoji} ${esc(t)}</h2>
+      <div class="row" style="align-items:stretch"><div style="flex:1;min-width:260px;border:2px solid var(--brand);border-radius:12px;padding:12px"><span class="tag pick">Our pick for this</span>
       <div class="row" style="margin-top:6px">${tile(top,'m')}<div><b style="cursor:pointer" onclick="nav('/p/${top.id}')">${esc(top.name)}</b><div class="mute">${esc(top.level)} · ${esc(priceLabel(top))}</div></div></div>
-      <p class="mute">${esc(top.what)}</p><div class="row">${subBtn(top)}<button class="btn alt" onclick="addStack('${top.id}')">+ Stack</button></div></div>
-      <div style="flex:1;min-width:260px"><div class="mute" style="margin-bottom:6px">Alternatives</div>${c.slice(1,4).map(p=>`<a class="rec" style="display:block;border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:6px;color:var(--ink)" onclick="nav('/p/${p.id}')"><b>${esc(p.name)}</b> <span class="mute">· ${esc(p.level)} · ${esc(priceLabel(p))}</span></a>`).join("")||'<span class="mute">No other close matches.</span>'}</div></div></div>`;
-  }
-  return `<div class="panel"><h2 style="margin-top:0">Your recommended stack</h2><p><b>${lastRec.length}</b> tools · estimated paid cost where listed: <b>~$${est}/mo</b> <span class="mute">(many have free plans; prices are approximate)</span></p>
-    <button class="btn" onclick="lastRec.forEach(i=>{if(!stack.includes(i))stack.push(i)});S('stack',stack);counts();toast('Added all to My stack')">Add all to My stack</button>
-    <p class="mute" style="margin-top:8px">Recommendations are rule-based matches from our catalogue using your answers, not independently tested rankings.</p></div>${html}`;
+      <p class="mute">${esc(top.what)}</p><div class="row">${subBtn(top)}<button class="btn alt" onclick="addStack('${top.id}')">+ Add to list</button></div></div>
+      <div style="flex:1;min-width:260px"><div class="mute" style="margin-bottom:6px">Other options</div>${c.slice(1,4).map(p=>`<a class="rec" style="display:block;border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:6px;color:var(--ink)" onclick="nav('/p/${p.id}')"><b>${esc(p.name)}</b> <span class="mute">· ${esc(p.level)} · ${esc(priceLabel(p))}</span></a>`).join("")||'<span class="mute">No other close matches.</span>'}</div></div></div>`;
+}
+function buildStack(){
+  lastRec=[];const used=new Set();let html="";
+  if(B.text)html+=recBlock("Based on what you told us","✨",B.text,used);
+  for(const i of B.needs){const g=GOALS.find(x=>x[0]===i);html+=recBlock(g[1],"•",TASKS[i][2],used)}
+  const est=lastRec.reduce((a,id)=>a+((byId(id)||{}).from||0),0);
+  return `<div class="panel"><h2 style="margin-top:0">Your starter combo${B.biz?` for: ${esc(B.biz.toLowerCase())}`:""}</h2><p><b>${lastRec.length}</b> tools · about <b>$${est}/month</b> if you pay for all of them <span class="mute">(many have free plans; prices are approximate)</span></p>
+    <button class="btn" onclick="lastRec.forEach(i=>{if(!stack.includes(i))stack.push(i)});S('stack',stack);counts();toast('Added all to My list')">Add all to My list</button>
+    <p class="mute" style="margin-top:8px">These are matches from our catalogue based on your answers, not independently tested rankings. Start with the free plans and see what you like.</p></div>${html}`;
 }
 // ---------- sell / suggest / stats / affiliates ----------
 function vSell(){
@@ -484,7 +510,7 @@ function vSell(){
   <div class="note">Prototype: submissions are saved in this browser only. A shared database (Supabase) is the next step so every visitor sees approved listings and a full seller portal.</div>
   <label class="l">Product name</label><input type="text" id="s_name">
   <label class="l">Website URL</label><input type="url" id="s_url" placeholder="https://">
-  <label class="l">Category</label><select class="f" id="s_cat">${CATS.map(c=>`<option>${esc(c[0])}</option>`).join("")}</select>
+  <label class="l">Category</label><select class="f" id="s_cat">${TAX.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join("")}</select>
   <label class="l">Short description</label><textarea id="s_desc" rows="3"></textarea>
   <label class="l">Pricing (e.g. Free plan, paid from $10/mo)</label><input type="text" id="s_price">
   <button class="btn" onclick="submitProduct()">Submit for review</button> <span id="s_msg" class="mute"></span></div>
@@ -494,7 +520,7 @@ function submitProduct(){
   const g=i=>document.getElementById(i).value.trim();
   if(!g("s_name")||!/^https?:\/\//i.test(g("s_url"))||!g("s_desc")){document.getElementById("s_msg").textContent=" Please fill name, a URL starting with https://, and description.";return}
   let dom="";try{dom=new URL(g("s_url")).hostname.replace(/^www\./,"")}catch(e){}
-  subs.push({id:"u"+Date.now(),name:g("s_name"),url:g("s_url"),domain:dom,cat:g("s_cat"),also:[],desc:g("s_desc"),what:g("s_desc"),best:"",uses:"",level:"Beginner",model:"Freemium",from:null,free:/free/i.test(g("s_price")),api:false,pros:g("s_price")?"Pricing: "+g("s_price"):"",cons:"",approved:false});
+  subs.push({id:"u"+Date.now(),name:g("s_name"),url:g("s_url"),domain:dom,cat:gName(g("s_cat")),pg:+g("s_cat"),g:[+g("s_cat")],s:[],also:[],desc:g("s_desc"),what:g("s_desc"),best:"",uses:"",level:"Beginner",model:"Freemium",from:null,free:/free/i.test(g("s_price")),api:false,pros:g("s_price")?"Pricing: "+g("s_price"):"",cons:"",approved:false});
   S("subs",subs);route();toast("Submitted – pending approval");
 }
 function approve(id){const s=subs.find(x=>x.id===id);s.approved=!s.approved;S("subs",subs);route()}
@@ -575,6 +601,7 @@ function route(){
   else if(h==="/saved")html=vSaved();
   else if(h==="/compare")html=vCompare();
   else if(h==="/builder")html=vBuilder();
+  else if(h==="/categories")html=vCategories();
   else if(h==="/sell")html=vSell();
   else if(h==="/suggest")html=vSuggest();
   else if(h==="/stats")html=vStats();
@@ -586,8 +613,9 @@ function route(){
 }
 async function getJSON(u,fallback){try{const r=await fetch(u+"?v="+Math.floor(Date.now()/600000));if(!r.ok)throw 0;return await r.json()}catch(e){return fallback}}
 async function init(){
-  document.getElementById("hc").innerHTML='<option>All</option>'+CATS.map(c=>`<option>${esc(c[0])}</option>`).join("");
-  document.getElementById("subnav").innerHTML='<span onclick="goCat(\'All\')">All products</span>'+CATS.map(c=>`<span onclick="goCat('${esc(c[0])}')">${esc(c[0])}</span>`).join("");
+  TAX=await getJSON("taxonomy.json",[]);
+  document.getElementById("hc").innerHTML='<option value="All">All categories</option>'+TAX.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join("");
+  document.getElementById("subnav").innerHTML='<span onclick="goCat(\'All\')">All products</span>'+TAX.slice(0,12).map(g=>`<span onclick="goCat(${g.id})">${g.emoji} ${esc(g.name.split(",")[0].split(" &")[0])}</span>`).join("")+'<span onclick="nav(\'/categories\')"><b>All '+TAX.length+' categories ›</b></span>';
   TOOLS=await getJSON("tools.json",null);
   if(!TOOLS){document.getElementById("app").innerHTML='<div class="panel"><b>Could not load tools.json.</b> Make sure tools.json was uploaded next to index.html in your GitHub repository.</div>';return}
   STATUS=await getJSON("status.json",{});AFF=await getJSON("affiliates.json",{});
