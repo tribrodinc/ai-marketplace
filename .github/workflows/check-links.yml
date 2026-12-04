@@ -1,0 +1,24 @@
+name: Check tool links weekly
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check every link
+        run: node check_links.mjs
+      - name: Save results
+        run: |
+          git config user.name "link-checker"
+          git config user.email "link-checker@users.noreply.github.com"
+          git add status.json
+          git diff --staged --quiet || git commit -m "Update link status"
+          git push
