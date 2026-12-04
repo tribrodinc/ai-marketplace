@@ -134,6 +134,8 @@
   .side label{display:flex;justify-content:space-between;gap:8px;padding:4px 0;font-size:14px}
   .side label span.n,.side .fl span{color:var(--mute);font-weight:400;font-size:12px}
   .catbox2{max-height:300px;overflow:auto;margin-top:8px;border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+  .cgh{display:flex;align-items:center;gap:4px;padding:5px 0}.cgh .chev{cursor:pointer;width:18px;text-align:center;color:var(--mute);user-select:none;flex:none}.cgn{flex:1;cursor:pointer;font-size:14px;line-height:1.25}.cgn:hover{color:var(--brand)}.cgn.on{font-weight:700;color:var(--brand)}.cgh .n{color:var(--mute);font-size:12px}
+  .catbox2{max-height:440px}
   .subl{margin:2px 0 6px 10px;border-left:2px solid #e0dcff;padding-left:8px}
   .achips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center}
   .ach{background:#eeecff;color:var(--brand);border-radius:99px;padding:5px 6px 5px 12px;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
@@ -175,7 +177,7 @@
 <footer>
   Some links on this site may be affiliate links; we may earn a commission at no extra cost to you. Affiliate relationships never change how tools are ranked.<br>
   Descriptions and prices are summaries and can change; always confirm on the vendor's website. Product names and logos belong to their owners. AI Market is an independent research prototype.<br>
-  <a onclick="nav('/suggest')">Suggest a tool</a> · <a onclick="nav('/sell')">Sell on AI Market</a> · Site version 6 · <a onclick="nav('/stats')">Click stats</a> · <a onclick="nav('/affiliates')">Owner tools</a>
+  <a onclick="nav('/suggest')">Suggest a tool</a> · <a onclick="nav('/sell')">Sell on AI Market</a> · Site version 7 · <a onclick="nav('/stats')">Click stats</a> · <a onclick="nav('/affiliates')">Owner tools</a>
 </footer>
 
 <script>
@@ -202,7 +204,7 @@ const S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let reviews=L("reviews",{}), subs=L("subs",[]), stack=L("stack",[]), saved=L("saved",[]), recent=L("recent",[]), cmp=[];
 const blankF=()=>({cat:"All",sub:"",q:"",free:false,models:[],levels:[],rating:0,api:false,sort:"featured",budget:"",live:false,limit:24});
-let VIEW="grid", SEC={cat:true,catlist:false,price:true,level:true,more:false}, FOPEN=false;
+let COPEN={}, VIEW="grid", SEC={cat:true,catlist:false,price:true,level:true,more:false}, FOPEN=false;
 let F=blankF();
 const resetF=o=>{F=Object.assign(blankF(),o||{})};
 let didYouMean="";
@@ -376,6 +378,14 @@ function goCat(c,sub){resetF({cat:String(c),sub:sub||""});document.getElementByI
 function goQ(q,extra){resetF(Object.assign({q},extra||{}));document.getElementById("hq").value=q;nav("/browse")}
 function setF(k,v){F[k]=v;if(k!=="limit")F.limit=24;route()}
 function togIn(k,v){F[k]=F[k].includes(v)?F[k].filter(x=>x!==v):F[k].concat(v);F.limit=24;route()}
+function togCat(id){COPEN[id]=!COPEN[id];const el=document.querySelector('.cg[data-id="'+id+'"]');if(!el)return;el.querySelector('.cgs').style.display=COPEN[id]?'block':'none';el.querySelector('.chev').textContent=COPEN[id]?'▾':'▸'}
+function expCats(on){TAX.forEach(g=>COPEN[g.id]=on);document.querySelectorAll('.cg').forEach(el=>{el.querySelector('.cgs').style.display=on?'block':'none';el.querySelector('.chev').textContent=on?'▾':'▸'})}
+function findCats(v){v=v.trim().toLowerCase();
+  document.querySelectorAll('.cg').forEach(el=>{const hit=!v||el.dataset.t.includes(v);el.style.display=hit?'':'none';
+    const subs=el.querySelectorAll('.cgs .fl');subs.forEach(x=>x.style.display=(!v||x.dataset.t.includes(v)||el.querySelector('.cgn').textContent.toLowerCase().includes(v))?'':'none');
+    if(v&&hit){el.querySelector('.cgs').style.display='block';el.querySelector('.chev').textContent='▾'}
+    else if(!v){const o=!!COPEN[el.dataset.id]||F.cat===el.dataset.id;el.querySelector('.cgs').style.display=o?'block':'none';el.querySelector('.chev').textContent=o?'▾':'▸'}})}
+function findCatPage(v){v=v.trim().toLowerCase();document.querySelectorAll('.catbox').forEach(el=>{const hit=!v||el.dataset.t.includes(v);el.style.display=hit?'':'none';const d=el.querySelector('details');if(v&&hit)d.open=true})}
 function setView(v){VIEW=v;route()}
 function clearQ(){F.q="";document.getElementById("hq").value="";F.limit=24;route()}
 function clearAll(){resetF({q:F.q,cat:F.cat,sub:F.sub});route()}
@@ -386,8 +396,8 @@ function catCount(c){return all().filter(p=>inCat(p,c)).length}
 function subCount(sid){return all().filter(p=>inSub(p,sid)).length}
 function vCategories(){
   return `<h2>All categories</h2><p class="mute">${TAX.length} categories, ${TAX.reduce((a,g)=>a+g.subs.length,0)} subcategories. Greyed-out subcategories have no tools yet; we are adding more all the time. <a onclick="nav('/suggest')">Suggest a tool</a>.</p>
-  <div class="row" style="margin-bottom:10px"><button class="btn alt sm" onclick="document.querySelectorAll('.catbox details').forEach(d=>d.open=true)">Expand all</button><button class="btn alt sm" onclick="document.querySelectorAll('.catbox details').forEach(d=>d.open=false)">Collapse all</button></div>
-  <div class="catgrid">${TAX.map(g=>`<div class="catbox"><details><summary style="cursor:pointer;list-style:none"><h3 style="display:inline">${g.emoji} ${esc(g.name)}</h3> <span class="mute">(${catCount(g.id)} tools · ${g.subs.length} subcategories) ▾</span></summary><div style="margin-top:8px"><a onclick="goCat(${g.id})"><b>See all ${catCount(g.id)} →</b></a><br>${g.subs.map(s=>{const n=subCount(s.id);return `<a class="${n?'':'z'}" onclick="goCat(${g.id},'${s.id}')">${esc(s.name)}${n?` (${n})`:''}</a>`}).join("")}</div></details></div>`).join("")}</div>`;
+  <div class="row" style="margin-bottom:10px"><input type="text" placeholder="Find a category or subcategory…" style="max-width:340px;margin:0" oninput="findCatPage(this.value)"><button class="btn alt sm" onclick="document.querySelectorAll('.catbox details').forEach(d=>d.open=true)">Expand all</button><button class="btn alt sm" onclick="document.querySelectorAll('.catbox details').forEach(d=>d.open=false)">Collapse all</button></div>
+  <div class="catgrid">${TAX.map(g=>`<div class="catbox" data-t="${esc((g.name+" "+g.subs.map(x=>x.name).join(" ")).toLowerCase())}"><details><summary style="cursor:pointer;list-style:none"><h3 style="display:inline">${g.emoji} ${esc(g.name)}</h3> <span class="mute">(${catCount(g.id)} tools · ${g.subs.length} subcategories) ▾</span></summary><div style="margin-top:8px"><a onclick="goCat(${g.id})"><b>See all ${catCount(g.id)} →</b></a><br>${g.subs.map(s=>{const n=subCount(s.id);return `<a class="${n?'':'z'}" onclick="goCat(${g.id},'${s.id}')">${esc(s.name)}${n?` (${n})`:''}</a>`}).join("")}</div></details></div>`).join("")}</div>`;
 }
 function vHome(){
   const free=all().filter(p=>p.free&&p.pg!==undefined).slice(0,12);
@@ -459,9 +469,14 @@ function vBrowse(){
   const l=filtered(), it=parseIntent(F.q), shown=l.slice(0,F.limit), chips=activeChips();
   const MODELS=[["Freemium","Free plan + paid upgrades"],["Free trial","Free trial"],["Open source / free","Free / open source"],["Pay-as-you-go","Pay as you go"],["Paid","Paid only"],["Contact sales","Contact for pricing"]];
   const LEVELS=[["Beginner","Beginner-friendly"],["Intermediate","Some experience"],["Advanced","Experts / developers"]];
-  const catList=[["All","All categories",QSET.length]].concat(TAX.map(g=>[String(g.id),g.name,QSET.filter(p=>inCat(p,g.id)).length]));
-  const curName=F.cat==="All"?"All categories":gName(F.cat);
-  const catHtml=`<div class="mute" style="margin:6px 0">Showing: <b>${esc(curName)}</b></div>${F.cat!=="All"&&gById(F.cat)?`<div class="subl" style="margin-left:0">${gById(F.cat).subs.map(sb=>{const n=QSET.filter(p=>inSub(p,sb.id)).length;return `<div class="fl ${F.sub===sb.id?'on':''}" ${n?'':'style="opacity:.45"'} onclick="setF('sub','${sb.id}')">${esc(sb.name)}<span>${n}</span></div>`}).join("")}</div>`:""}<details ${SEC.catlist?"open":""} ontoggle="SEC.catlist=this.open" style="border:0;padding:6px 0"><summary style="font-weight:600;color:var(--brand)">${F.cat==="All"?"Pick a category":"Change category"} (${TAX.length})</summary><div class="catbox2">${catList.map(c=>`<div class="fl ${F.cat===c[0]?'on':''}" onclick="goCat('${c[0]}')">${esc(c[1])}<span>${c[2]}</span></div>${F.cat===c[0]&&c[0]!=="All"?`<div class="subl"><div class="fl ${F.sub?'':'on'}" onclick="setF('sub','')">Everything here</div>${gById(c[0]).subs.map(sb=>{const n=QSET.filter(p=>inSub(p,sb.id)).length;return `<div class="fl ${F.sub===sb.id?'on':''}" ${n?'':'style="opacity:.45"'} onclick="setF('sub','${sb.id}')">${esc(sb.name)}<span>${n}</span></div>`}).join("")}</div>`:""}`).join("")}</div></details>`;
+  const gc={},sc={};QSET.forEach(p=>{(p.g||[]).forEach(g=>gc[g]=(gc[g]||0)+1);(p.s||[]).forEach(x=>sc[x]=(sc[x]||0)+1)});
+  const catHtml=`<input type="text" id="cfind" placeholder="Find a category…" style="margin:8px 0 6px;padding:8px" oninput="findCats(this.value)">
+   <div class="row" style="gap:12px;margin-bottom:4px"><a style="font-size:12px" onclick="expCats(true)">Expand all</a><a style="font-size:12px" onclick="expCats(false)">Collapse all</a><a style="font-size:12px" onclick="goCat('All')">Show all tools (${QSET.length})</a></div>
+   <div class="catbox2" id="cattree">${TAX.map(g=>{
+     const isCur=F.cat===String(g.id), open=isCur||COPEN[g.id];
+     return `<div class="cg" data-id="${g.id}" data-t="${esc((g.name+" "+g.subs.map(x=>x.name).join(" ")).toLowerCase())}">
+       <div class="cgh"><span class="chev" onclick="togCat(${g.id})">${open?"▾":"▸"}</span><span class="cgn ${isCur&&!F.sub?'on':''}" onclick="goCat(${g.id})">${esc(g.name)}</span><span class="n">${gc[g.id]||0}</span></div>
+       <div class="subl cgs" style="display:${open?'block':'none'}">${g.subs.map(sb=>`<div class="fl ${F.sub===sb.id?'on':''}" data-t="${esc(sb.name.toLowerCase())}" ${sc[sb.id]?'':'style="opacity:.45"'} onclick="goCat(${g.id},'${sb.id}')">${esc(sb.name)}<span>${sc[sb.id]||0}</span></div>`).join("")}</div></div>`}).join("")}</div>`;
   return `<div class="browse">
    <div class="side ${FOPEN?'open':''}" id="side">
      ${sec("cat","Category",catHtml)}
