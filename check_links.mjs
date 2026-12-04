@@ -17,12 +17,15 @@ async function probe(url) {
       const code = r.status;
       if (code >= 200 && code < 400) return { kind: "ok", code };
       if (code === 404 || code === 410) return { kind: "hard", code };
-      if ([401, 403, 405, 406, 429, 451, 503, 520, 521, 522, 523, 524, 999].includes(code)) return { kind: "blocked", code };
+      if ([401, 402, 403, 405, 406, 429, 451, 503, 520, 521, 522, 523, 524, 999].includes(code)) return { kind: "blocked", code };
       if (code >= 500) return { kind: "soft", code };
       return { kind: "soft", code };
     } catch (e) {
       const msg = String((e && e.cause && e.cause.code) || (e && e.code) || e.message || e);
-      if (/ENOTFOUND|EAI_AGAIN|CERT|ERR_TLS|ECONNREFUSED/.test(msg)) { if (attempt === 1) return { kind: "hard", code: msg }; }
+      // The server answered but sent an oversized header: the site is up, our checker just can't read it.
+      if (/HEADERS_OVERFLOW/.test(msg)) return { kind: "blocked", code: msg };
+      // Only "domain does not exist" counts as a hard failure. Certificate and connection errors are soft (often bot-blocking).
+      if (/ENOTFOUND/.test(msg)) { if (attempt === 1) return { kind: "hard", code: msg }; }
       else if (attempt === 1) return { kind: "soft", code: msg };
     }
     await new Promise(r => setTimeout(r, 2000));
